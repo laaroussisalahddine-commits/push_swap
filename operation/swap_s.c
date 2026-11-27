@@ -12,8 +12,17 @@
 
 #include "../push_swap.h"
 
-void	swap_s(t_list **lst, t_list **lst1)
+void	swap_s(t_list **a, t_list **b)
 {
-	swap_a(lst);
-	swap_b(lst1);
+	int	x;
+	int	y;
+
+	x = do_swap(a);
+	y = do_swap(b);
+	if (x && y)
+		write(1, "ss\n", 3);
+	else if (x)
+		write(1, "sa\n", 3);
+	else if (y)
+		write(1, "sb\n", 3);
 }

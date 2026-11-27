@@ -16,13 +16,15 @@ void	push_b(t_list **a, t_list **b)
 {
 	t_list	*current;
 	t_list	*new;
-	int		tmp;
+	int		content;
+	int		index;
 
 	if (!a || !*a)
 		return ;
 	current = *a;
-	tmp = current -> content;
-	new = ft_lstnew(tmp);
+	content = current -> content;
+	index = current -> index;
+	new = ft_lstnew(content, index);
 	if (!new)
 		return ;
 	ft_lstadd_front(b, new);
@@ -33,4 +35,5 @@ void	push_b(t_list **a, t_list **b)
 	}
 	else
 		ft_lstdelfirst(a);
+	write(1, "pb\n", 3);
 }

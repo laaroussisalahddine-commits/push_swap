@@ -12,7 +12,7 @@
 
 #include "../push_swap.h"
 
-t_list	*ft_lstnew(int content)
+t_list	*ft_lstnew(int content, int index)
 {
 	t_list	*node;
 
@@ -20,6 +20,7 @@ t_list	*ft_lstnew(int content)
 	if (!node)
 		return (NULL);
 	node -> content = content;
+	node -> index = index;
 	node -> next = NULL;
 	return (node);
 }
