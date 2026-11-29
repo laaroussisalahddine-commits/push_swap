@@ -19,6 +19,7 @@ int	do_swap(t_list **lst)
 	swap_content(lst, &(*lst)-> next);
 	return (1);
 }
+
 void	swap_a(t_list **a)
 {
 	if (do_swap(a))

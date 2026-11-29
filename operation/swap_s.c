@@ -14,15 +14,7 @@
 
 void	swap_s(t_list **a, t_list **b)
 {
-	int	x;
-	int	y;
-
-	x = do_swap(a);
-	y = do_swap(b);
-	if (x && y)
-		write(1, "ss\n", 3);
-	else if (x)
-		write(1, "sa\n", 3);
-	else if (y)
-		write(1, "sb\n", 3);
+	do_swap(a);
+	do_swap(b);
+	write(1, "ss\n", 3);
 }

@@ -12,16 +12,16 @@
 
 #include "../push_swap.h"
 
-void initial_list(t_list **lst)
+void	initial_list(t_list **lst)
 {
-    t_list *current;
+	t_list	*current;
 
-    current = *lst;
-    while (current)
-    {
-        current->index = -1;
-        current = current->next;
-    }
+	current = *lst;
+	while (current)
+	{
+		current->index = -1;
+		current = current->next;
+	}
 }
 
 void	set_index(t_list **lst, int size)
@@ -30,7 +30,7 @@ void	set_index(t_list **lst, int size)
 
 	i = 0;
 	initial_list(lst);
-	while (i < size )
+	while (i < size)
 	{
 		find_min(*lst, i);
 		i++;

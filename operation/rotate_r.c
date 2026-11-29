@@ -12,18 +12,9 @@
 
 #include "../push_swap.h"
 
-
 void	rotate_r(t_list **a, t_list **b)
 {
-	int	x;
-	int	y;
-
-	x = do_rotate(a);
-	y = do_rotate(b);
-	if (x && y)
-		write(1, "rr\n", 3);
-	else if (x)
-		write(1, "ra\n", 3);
-	else if (y)
-		write(1, "rb\n", 3);
+	do_rotate(a);
+	do_rotate(b);
+	write(1, "rr\n", 3);
 }
