@@ -8,7 +8,7 @@ SRC = utils/ft_swap_content.c  utils/ft_lstlast.c utils/ft_lstadd_front.c utils/
 	utils/ft_lstadd_back.c utils/ft_lstsize.c utils/ft_lstdellast.c utils/ft_finded.c utils/ft_calcule_sqrt.c utils/ft_initial_index.c \
 	operation/push_b.c operation/push_a.c operation/swap.c operation/rotate.c operation/swap_s.c operation/rotate.c operation/rotate_r.c \
 	operation/r_rotate.c operation/r_rotate_r.c\
-	algos/simple_sort.c \
+	algos/simple_sort.c algos/complex_sort.c \
 	
 OBJ = $(SRC:.c=.o)
 
@@ -31,5 +31,5 @@ fclean : clean
 re : fclean all
 
 run : re
-	$(CC) $(FLAGS) main.c libpushswap.a
+	clear; $(CC) $(FLAGS) main.c libpushswap.a -o push_swap
 	@$(MAKE) --no-print-directory -s clean

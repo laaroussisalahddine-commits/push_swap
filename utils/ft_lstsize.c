@@ -16,6 +16,8 @@ unsigned int	ft_lstsize(t_list *lst)
 {
 	unsigned int	count;
 
+	if (!lst)
+		return (-1);
 	count = 0;
 	while (lst != NULL)
 	{
