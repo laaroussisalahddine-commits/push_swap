@@ -27,7 +27,7 @@ void	simple_sort(t_list **a, t_list **b)
 		pos = find_pos(*a, index);
 		if (pos == -1)
 			return ;
-		while(pos-- > 0)
+		while (pos-- > 0)
 			rotate_a(a);
 		push_b(a, b);
 		index++;

@@ -14,16 +14,7 @@
 
 void	r_rotate_r(t_list **a, t_list **b)
 {
-
-	int	x;
-	int	y;
-
-	x = do_r_rotate(a);
-	y = do_r_rotate(b);
-	if (x && y)
-		write(1, "rrr\n", 3);
-	else if (x)
-		write(1, "rra\n", 3);
-	else if (y)
-		write(1, "rrb\n", 3);
+	do_r_rotate(a);
+	do_r_rotate(b);
+	write(1, "rrr\n", 3);
 }

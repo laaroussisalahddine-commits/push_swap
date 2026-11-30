@@ -19,8 +19,7 @@ void	swap_content( t_list **lst1, t_list **lst2)
 
 	content = (*lst1)-> content;
 	(*lst1)-> content = (*lst2)-> content;
-	(*lst2)-> content =	content;
-
+	(*lst2)-> content = content;
 	index = (*lst1)-> index;
 	(*lst1)-> index = (*lst2)-> index;
 	(*lst2)-> index = index;

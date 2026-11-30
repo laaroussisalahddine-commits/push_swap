@@ -20,7 +20,7 @@ int	do_rotate(t_list **lst)
 	int		index;
 
 	if (!lst || !*lst || ft_lstsize(*lst) == 1)
-		return (0) ;
+		return (0);
 	current = *lst;
 	content = current -> content;
 	index = current -> index;

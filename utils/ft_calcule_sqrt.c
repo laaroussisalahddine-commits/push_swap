@@ -12,7 +12,7 @@
 
 #include "../push_swap.h"
 
-int	calculate_sqrt(int nb)
+int	ft_calculate_sqrt(int nb)
 {
 	int	i;
 
@@ -21,5 +21,7 @@ int	calculate_sqrt(int nb)
 	i = 1;
 	while (i * i <= nb)
 		i++;
-	return (--i);
+	if (i * i <= nb)
+		return (--i);
+	return (i);
 }

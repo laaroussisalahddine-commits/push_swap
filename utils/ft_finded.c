@@ -38,19 +38,19 @@ void	find_min(t_list *lst, int index)
 	current->index = index;
 }
 
-int find_pos(t_list *lst, int index)
+int	find_pos(t_list *lst, int index)
 {
-    t_list *current;
-    int    pos;
+	t_list	*current;
+	int		pos;
 
-    pos = 0;
-    current = lst;
-    while (current && current->index != index)
-    {
-        current = current->next;
-        pos++;
-    }
-    if (current)
-        return (pos);
-    return (-1);
+	pos = 0;
+	current = lst;
+	while (current && current->index != index)
+	{
+		current = current->next;
+		pos++;
+	}
+	if (current)
+		return (pos);
+	return (-1);
 }

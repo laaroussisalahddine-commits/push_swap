@@ -33,6 +33,7 @@ int	do_r_rotate(t_list **lst)
 	ft_lstadd_front(lst, new_node);
 	return (1);
 }
+
 void	r_rotate_a(t_list **a)
 {
 	if (do_r_rotate(a))
