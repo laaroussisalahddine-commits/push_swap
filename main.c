@@ -33,8 +33,8 @@ static void ft_lstadd_back1(t_list **lst, t_list *new)
 }
 
 #include "push_swap.h"
-#include <stdio.h>
 #include <stdlib.h>
+#include <stdio.h>
 
 int main(int argc, char **argv)
 {
@@ -45,39 +45,25 @@ int main(int argc, char **argv)
 
     a = NULL;
     b = NULL;
-    if (argc < 2)
-        return (0);
     i = 1;
     while (i < argc)
     {
         ft_lstadd_back1(&a, ft_lstnew1(atoi(argv[i])));
         i++;
     }
-    complex_sort(&a, &b);
-    printf("\nStack A:\n");
+    if (argc < 2)
+        return (0);
+    medium_sort(&a, &b);
     tmp = a;
-    while (tmp)
+    while (tmp && tmp->next)
     {
-        printf("%d | index: %d\n", tmp->content, tmp->index);
+        if (tmp->content > tmp->next->content)
+            break;
         tmp = tmp->next;
     }
-    printf("\nStack B:\n");
-    tmp = b;
-    while (tmp)
-    {
-        printf("%d | index: %d\n", tmp->content, tmp->index);
-        tmp = tmp->next;
-    }
-	tmp = a;
-	while (tmp && tmp->next)
-	{
-		if (tmp->content > tmp->next->content)
-			break;
-		tmp = tmp->next;
-	}
-	if ((!tmp || !tmp->next) && b == NULL)
-		printf("\n\033[1;32m[OK] Stack is sorted!\033[0m\n");
-	else
-		printf("\n\033[1;31m[KO] Stack is not sorted!\033[0m\n");
+    if ((!tmp || !tmp->next) && !b)
+        fprintf(stderr, "\033[1;32m[OK] Sorted!\033[0m\n");
+    else
+        fprintf(stderr, "\033[1;31m[KO] Not sorted!\033[0m\n");
     return (0);
 }
