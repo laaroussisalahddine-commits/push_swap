@@ -6,13 +6,13 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 19:21:22 by slaarous          #+#    #+#             */
-/*   Updated: 2026/11/30 21:30:36 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/11/30 23:49:32 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static int max_bits(int size)
+static int	max_bits(int size)
 {
 	int	i;
 
