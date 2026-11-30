@@ -54,7 +54,7 @@ int	main(int argc, char **argv)
 	fprintf(stderr, "===== BEFORE =====\n");
 	print_stack("a", a);
 	print_stack("b", b);
-	simple_sort(&a, &b);
+	medium_sort(&a, &b);
 	fprintf(stderr, "===== AFTER =====\n");
 	print_stack("a", a);
 	print_stack("b", b);

@@ -14,26 +14,39 @@
 
 void	medium_sort(t_list **a, t_list **b)
 {
-	int				pos;
-	int				size;
-	int				index;
-	int				chunk;
-	t_list			*current;
+	int	size;
+	int index;
+	int chunk;
+	int pos;
+	t_list *current;
 
 	size = ft_lstsize(*a);
+	if (size < 2)
+		return ;
+	if (size == 2)
+	{
+		if ((*a)->content > (*a)->next->content)
+			swap_a(a);
+		return ;
+	}
 	set_index(a, size);
 	chunk = ft_calculate_sqrt(size);
 	current = *a;
 	while (current)
 	{
-		index = current->index;
-		if (index < chunk)
+		if (current->index < chunk)
 		{
-			pos = find_pos(*a, index);
-			if (pos == -1)
-				return ;
-			while (pos-- > 0)
-				rotate_a(a);
+			size = ft_lstsize(*a);
+			pos = find_pos(*a, current->index);
+			if (pos <= size / 2)
+				while (pos-- > 0)
+					rotate_a(a);
+			else
+			{
+				pos = size - pos;
+				while (pos-- > 0)
+					r_rotate_a(a);
+			}
 			push_b(a, b);
 			chunk++;
 			current = *a;
@@ -41,14 +54,21 @@ void	medium_sort(t_list **a, t_list **b)
 		else
 			current = current->next;
 	}
-	index = ft_lstsize(*b) - 1;
+	size = ft_lstsize(*b);
+	index = size - 1;
 	while (*b)
 	{
 		pos = find_pos(*b, index);
-		if (pos == -1)
-			return ;
-		while (pos-- > 0)
-			rotate_b(b);
+		size = ft_lstsize(*b);
+		if (pos <= size / 2)
+			while (pos-- > 0)
+				rotate_b(b);
+		else
+		{
+			pos = size - pos;
+			while (pos-- > 0)
+				r_rotate_b(b);
+		}
 		push_a(a, b);
 		index--;
 	}
