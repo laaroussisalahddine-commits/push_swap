@@ -55,5 +55,6 @@ int				do_rotate(t_list **lst);
 int				do_r_rotate(t_list **lst);
 int				do_swap(t_list **lst);
 void			complex_sort(t_list **a, t_list **b);
+int				max_bits(int size);
 
 #endif

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   finded.c                                           :+:      :+:    :+:   */
+/*   ft_utils.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/15 13:55:40 by slaarous          #+#    #+#             */
-/*   Updated: 2026/11/15 16:27:33 by slaarous         ###   ########.fr       */
+/*   Created: 2026/12/01 16:15:34 by slaarous          #+#    #+#             */
+/*   Updated: 2026/12/01 16:15:34 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,4 +53,17 @@ int	find_pos(t_list *lst, int index)
 	if (current)
 		return (pos);
 	return (-1);
+}
+
+int	max_bits(int size)
+{
+	int	i;
+
+	i = 0;
+	while (size > 0)
+	{
+		size /= 2;
+		i++;
+	}
+	return (i);
 }

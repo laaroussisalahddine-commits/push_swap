@@ -32,9 +32,16 @@ static void ft_lstadd_back1(t_list **lst, t_list *new)
     tmp->next = new;
 }
 
-#include "push_swap.h"
-#include <stdlib.h>
-#include <stdio.h>
+static void print_stack(t_list *stack, char *name)
+{
+    fprintf(stderr, "%s: ", name);
+    while (stack)
+    {
+        fprintf(stderr, "%d ", stack->content);
+        stack = stack->next;
+    }
+    fprintf(stderr, "\n");
+}
 
 int main(int argc, char **argv)
 {
@@ -46,14 +53,23 @@ int main(int argc, char **argv)
     a = NULL;
     b = NULL;
     i = 1;
+    if (argc < 2)
+        return (0);
     while (i < argc)
     {
         ft_lstadd_back1(&a, ft_lstnew1(atoi(argv[i])));
         i++;
     }
-    if (argc < 2)
-        return (0);
-    medium_sort(&a, &b);
+
+    fprintf(stderr, "\n----- BEFORE SORT -----\n");
+    print_stack(a, "Stack A");
+
+    complex_sort(&a, &b);
+
+    fprintf(stderr, "\n----- AFTER SORT ------\n");
+    print_stack(a, "Stack A");
+    print_stack(b, "Stack B");
+
     tmp = a;
     while (tmp && tmp->next)
     {
