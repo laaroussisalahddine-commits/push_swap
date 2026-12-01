@@ -44,13 +44,17 @@ UTILS = utils/ft_calcule_sqrt.c \
 		utils/ft_swap_content.c \
 		utils/ft_utils.c
 
-SRC = $(ALGOS) \
+BENCHMARK = benchmark/print_bench.c \
+
+SRC = push_swap.c \
+	  $(ALGOS) \
 	  $(HELPER) \
 	  $(INIT) \
 	  $(MEMORY) \
 	  $(OPERATIONS) \
 	  $(PARSING) \
-	  $(UTILS)
+	  $(UTILS) \
+	  $(BENCHMARK)
 
 OBJ = $(SRC:.c=.o)
 
@@ -70,8 +74,5 @@ fclean: clean
 
 re: fclean
 	$(MAKE) all
-run : re
-	clear; $(CC) $(FLAGS) main.c libpushswap.a -o push_swap
-	@$(MAKE) --no-print-directory -s clean
 
 .PHONY: clean

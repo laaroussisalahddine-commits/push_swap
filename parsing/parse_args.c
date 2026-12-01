@@ -6,7 +6,7 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:35:44 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/01 19:49:23 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:16:19 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,29 +43,5 @@ void	parse_args(t_data *data, int ac, char **av)
 		exit_error(data);
 	if (!validate_flags(data))
 		exit_error(data);		
-}
-void	print_stack(t_node *lst)
-{
-	while (lst)
-	{
-		mini_printf(1, "%d -> ", lst->content);
-		lst = lst->next;
-	}
-	mini_printf(1, "NULL\n");
-}
-
-int	main(int ac, char **av)
-{
-	t_data	data;
-
-	if (ac == 1)
-		return (0);
-	init_data(&data);
-	parse_args(&data, ac, av);
-	print_stack(data.a);
-	mini_printf(1, "Strategy: %d\n", data.strategy);
-	mini_printf(1, "Bench: %d\n", data.bench.enabled);
-	free_data(&data);
-	return (0);
 }
 

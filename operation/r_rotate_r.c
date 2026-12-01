@@ -17,4 +17,6 @@ void	r_rotate_r(t_data *data)
 	do_r_rotate(&data->a);
 	do_r_rotate(&data->b);
 	mini_printf(1, "rrr\n");
+	data->bench.rrr++;
+	data->bench.total++; 
 }

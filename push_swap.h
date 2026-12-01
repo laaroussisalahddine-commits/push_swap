@@ -47,19 +47,19 @@ typedef struct s_flags
 
 typedef struct s_bench
 {
-	int		enabled;
-	long	total;
-	long	sa;
-	long	sb;
-	long	ss;
-	long	pa;
-	long	pb;
-	long	ra;
-	long	rb;
-	long	rr;
-	long	rra;
-	long	rrb;
-	long	rrr;
+	int	enabled;
+	int	total;
+	int	sa;
+	int	sb;
+	int	ss;
+	int	pa;
+	int	pb;
+	int	ra;
+	int	rb;
+	int	rr;
+	int	rra;
+	int	rrb;
+	int	rrr;
 }	t_bench;
 
 typedef struct s_data
@@ -150,7 +150,6 @@ void			adaptive_sort(t_data *data);
 /* ========================= BENCHMARK ======================== */
 
 void			print_bench(t_data *data);
-void			count_operation(t_data *data, const char *op);
 
 /* ===================== MEMORY AND ERRORS ==================== */
 

@@ -37,10 +37,14 @@ void	rotate_a(t_data *data)
 {
 	if (do_rotate(&data->a))
 		mini_printf(1, "ra\n");
+	data->bench.ra++;
+	data->bench.total++;
 }
 
 void	rotate_b(t_data *data)
 {
 	if (do_rotate(&data->b))
 		mini_printf(1, "rb\n");
+	data->bench.rb++;
+	data->bench.total++;
 }

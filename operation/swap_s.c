@@ -17,4 +17,6 @@ void	swap_s(t_data *data)
 	do_swap(&data->a);
 	do_swap(&data->b);
 	mini_printf(1, "ss\n");
+	data->bench.ss++;
+	data->bench.total++;
 }
