@@ -13,9 +13,9 @@ HELPER = helper/ft_atoi.c \
 
 INIT = initialization/init_data.c
 
-MEMORY = memory&error/exit_error.c \
-		 memory&error/free_data.c \
-		 memory&error/free_stack.c
+MEMORY = error/exit_error.c \
+		 error/free_data.c \
+		 error/free_stack.c
 
 OPERATIONS = operation/push_a.c \
 			 operation/push_b.c \
@@ -44,8 +44,7 @@ UTILS = utils/ft_calcule_sqrt.c \
 		utils/ft_swap_content.c \
 		utils/ft_utils.c
 
-SRC = main.c \
-	  $(ALGOS) \
+SRC = $(ALGOS) \
 	  $(HELPER) \
 	  $(INIT) \
 	  $(MEMORY) \

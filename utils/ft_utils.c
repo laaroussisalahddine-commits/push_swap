@@ -55,3 +55,8 @@ int	max_bits(int size)
 	}
 	return (i);
 }
+
+int	ft_isdigit(int c)
+{
+	return (c >= '0' && c <= '9');
+}
