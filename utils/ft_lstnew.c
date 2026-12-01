@@ -12,15 +12,15 @@
 
 #include "../push_swap.h"
 
-t_list	*ft_lstnew(int content, int index)
+t_node	*ft_lstnew(int content, int index)
 {
-	t_list	*node;
+	t_node	*node;
 
-	node = (t_list *)malloc(sizeof(t_list));
+	node = (t_node *)malloc(sizeof(t_node));
 	if (!node)
 		return (NULL);
-	node -> content = content;
-	node -> index = index;
-	node -> next = NULL;
+	node->content = content;
+	node->index = index;
+	node->next = NULL;
 	return (node);
 }

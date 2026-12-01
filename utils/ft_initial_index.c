@@ -12,9 +12,9 @@
 
 #include "../push_swap.h"
 
-void	initial_list(t_list **lst)
+void	initial_list(t_node **lst)
 {
-	t_list	*current;
+	t_node	*current;
 
 	current = *lst;
 	while (current)
@@ -24,7 +24,7 @@ void	initial_list(t_list **lst)
 	}
 }
 
-void	set_index(t_list **lst, int size)
+void	set_index(t_node **lst, int size)
 {
 	int	i;
 

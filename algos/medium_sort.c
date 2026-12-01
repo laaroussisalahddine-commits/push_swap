@@ -12,94 +12,94 @@
 
 #include "../push_swap.h"
 
-static void	move_to_top_a(t_list **a, int pos)
+static void	move_to_top_a(t_data *data, int pos)
 {
 	int	size;
 
-	size = ft_lstsize(*a);
+	size = ft_lstsize(data->a);
 	if (pos <= size / 2)
 	{
 		while (pos-- > 0)
-			rotate_a(a);
+			rotate_a(data);
 	}
 	else
 	{
 		pos = size - pos;
 		while (pos-- > 0)
-			r_rotate_a(a);
+			r_rotate_a(data);
 	}
 }
 
-static void	move_to_top_b(t_list **b, int pos)
+static void	move_to_top_b(t_data *data, int pos)
 {
 	int	size;
 
-	size = ft_lstsize(*b);
+	size = ft_lstsize(data->b);
 	if (pos <= size / 2)
 	{
 		while (pos-- > 0)
-			rotate_b(b);
+			rotate_b(data);
 	}
 	else
 	{
 		pos = size - pos;
 		while (pos-- > 0)
-			r_rotate_b(b);
+			r_rotate_b(data);
 	}
 }
 
-static void	send_to_b(t_list **a, t_list **b, int chunk)
+static void	send_to_b(t_data *data, int chunk)
 {
-	t_list	*current;
+	t_node	*current;
 	int		pos;
 
-	current = *a;
+	current = data->a;
 	while (current)
 	{
 		if (current->index < chunk)
 		{
-			pos = find_pos(*a, current->index);
-			move_to_top_a(a, pos);
-			push_b(a, b);
+			pos = find_pos(data->a, current->index);
+			move_to_top_a(data, pos);
+			push_b(data);
 			chunk++;
-			current = *a;
+			current = data->a;
 		}
 		else
 			current = current->next;
 	}
 }
 
-static void	return_to_a(t_list **a, t_list **b)
+static void	return_to_a(t_data *data)
 {
 	int	index;
 	int	pos;
 
-	index = ft_lstsize(*b) - 1;
-	while (*b)
+	index = ft_lstsize(data->b) - 1;
+	while (data->b)
 	{
-		pos = find_pos(*b, index);
-		move_to_top_b(b, pos);
-		push_a(a, b);
+		pos = find_pos(data->b, index);
+		move_to_top_b(data, pos);
+		push_a(data);
 		index--;
 	}
 }
 
-void	medium_sort(t_list **a, t_list **b)
+void	medium_sort(t_data *data)
 {
 	int	size;
 	int	chunk;
 
-	size = ft_lstsize(*a);
+	size = ft_lstsize(data->a);
 	if (size < 2)
 		return ;
 	if (size == 2)
 	{
-		if ((*a)->content > (*a)->next->content)
-			swap_a(a);
+		if (data->a->content > data->a->next->content)
+			swap_a(data);
 		return ;
 	}
-	set_index(a, size);
+	set_index(&data->a, size);
 	chunk = ft_calculate_sqrt(size);
-	send_to_b(a, b, chunk);
-	return_to_a(a, b);
+	send_to_b(data, chunk);
+	return_to_a(data);
 }

@@ -1,21 +1,9 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_utils.c                                         :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 16:15:34 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/01 16:15:34 by slaarous         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "../push_swap.h"
 
-void	find_min(t_list *lst, int index)
+void	find_min(t_node *lst, int index)
 {
-	t_list		*current;
-	t_list		*tmp;
+	t_node		*current;
+	t_node		*tmp;
 	long		min;
 
 	tmp = lst;
@@ -38,9 +26,9 @@ void	find_min(t_list *lst, int index)
 	current->index = index;
 }
 
-int	find_pos(t_list *lst, int index)
+int	find_pos(t_node *lst, int index)
 {
-	t_list	*current;
+	t_node	*current;
 	int		pos;
 
 	pos = 0;
