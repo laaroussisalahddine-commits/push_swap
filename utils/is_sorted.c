@@ -6,7 +6,7 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:16:46 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 15:43:17 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:59:48 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,18 +14,14 @@
 
 int	is_sorted(t_node *lst)
 {
-	t_node *current;
-
-	current = lst;
-	while (current)
+	while (lst)
 	{
-		if (current->next == NULL)
+		if (lst->next == NULL)
 			return (1);
-		if (current->content > current->next->content)
+		if (lst->content > lst->next->content)
 			return (0);
 		else
-			current = current->next;
+			lst = lst->next;
 	}
 	return (1);
 }
-
