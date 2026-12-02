@@ -6,13 +6,13 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:22:38 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/01 19:27:04 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:23:02 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void			init_data(t_data *data)
+void	init_data(t_data *data)
 {
 	data->a = NULL;
 	data->b = NULL;

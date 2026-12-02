@@ -37,5 +37,5 @@ void	push_b(t_data *data)
 		ft_lstdelfirst(&data->a);
 	mini_printf(1, "pb\n");
 	data->bench.pb++;
-	data->bench.total++; 
+	data->bench.total++;
 }

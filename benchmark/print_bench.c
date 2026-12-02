@@ -6,7 +6,7 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:41:20 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/01 22:04:00 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:21:43 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,7 @@ static void	ft_strategy(t_data *data)
 			mini_printf(2, "[bench] strategy: Adaptive / O(n√n)\n");
 		else if (data->selected == COMPLEX)
 			mini_printf(2, "[bench] strategy: Adaptive / O(n log n)\n");
-}
-
+	}
 }
 
 void	print_bench(t_data *data)
@@ -37,8 +36,11 @@ void	print_bench(t_data *data)
 	mini_printf(2, "[bench] disorder: %d%%\n", data->disorder);
 	ft_strategy(data);
 	mini_printf(2, "[bench] total_ops: %d\n", data->bench.total);
-	mini_printf(2, "[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n", 
-		data->bench.sa, data->bench.sb , data->bench.ss, data->bench.pa ,data->bench.pb);
-	mini_printf(2, "[bench] ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d\n", 
-		data->bench.ra, data->bench.rb , data->bench.rr, data->bench.rra ,data->bench.rrb, data->bench.rrr);
+	mini_printf(2, "[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n",
+		data->bench.sa, data->bench.sb, data->bench.ss,
+		data->bench.pa, data->bench.pb);
+	mini_printf(2, "[bench] ra: %d rb: %d rr: %d ",
+		data->bench.ra, data->bench.rb, data->bench.rr);
+	mini_printf(2, "rra: %d rrb: %d rrr: %d\n",
+		data->bench.rra, data->bench.rrb, data->bench.rrr);
 }

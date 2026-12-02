@@ -3,24 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   adaptive_sort.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 14:10:32 by marvin            #+#    #+#             */
-/*   Updated: 2026/12/01 14:10:32 by marvin           ###   ########.fr       */
+/*   Created: 2026/12/02 11:10:01 by slaarous          #+#    #+#             */
+/*   Updated: 2026/12/02 11:13:39 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	adaptive_sort(t_list **a, t_list **b)
+void	adaptive_sort(t_data *data)
 {
-	double	disorder;
-
-	disorder = compute_disorder(*a);
-	if (disorder < 0.2)
-		simple_sort(a, b);
-	else if (disorder < 0.5)
-		medium_sort(a, b);
+	if (data->disorder < 0.2)
+		simple_sort(data);
+	else if (data->disorder < 0.5)
+		medium_sort(data);
 	else
-		complex_sort(a, b);
+		complex_sort(data);
 }

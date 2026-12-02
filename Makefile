@@ -12,7 +12,8 @@ ALGOS = algos/simple_sort.c \
 HELPER = helper/ft_atoi.c \
 		 helper/mini_printf.c
 
-INIT = initialization/init_data.c
+INIT = initialization/init_data.c \
+		initialization/set_index.c
 
 MEMORY = error/exit_error.c \
 		 error/free_data.c \

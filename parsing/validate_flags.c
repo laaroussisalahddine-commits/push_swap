@@ -6,7 +6,7 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 19:27:37 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/01 19:42:02 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:25:11 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,5 +32,5 @@ int	validate_flags(t_data *data)
 		data->strategy = COMPLEX;
 	else
 		data->strategy = ADAPTIVE;
-	return (1);	
+	return (1);
 }
