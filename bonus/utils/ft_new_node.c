@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_new_node.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
+/*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 19:17:38 by yben-abd          #+#    #+#             */
-/*   Updated: 2026/12/02 19:44:47 by yben-abd         ###   ########.fr       */
+/*   Updated: 2026/12/02 20:47:26 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../checker_bonus.c"
+#include "../checker_bonus.h"
 
 t_stack	*new_node(int content)
 {
