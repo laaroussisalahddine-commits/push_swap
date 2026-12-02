@@ -12,22 +12,26 @@
 
 #include "../push_swap.h"
 
-int	do_swap(t_list **lst)
+int	do_swap(t_node **lst)
 {
 	if (!lst || !*lst || ft_lstsize(*lst) == 1)
 		return (0);
-	swap_content(lst, &(*lst)-> next);
+	swap_content(lst, &(*lst)->next);
 	return (1);
 }
 
-void	swap_a(t_list **a)
+void	swap_a(t_data *data)
 {
-	if (do_swap(a))
-		write(1, "sa\n", 3);
+	if (do_swap(&data->a))
+		mini_printf(1, "sa\n");
+	data->bench.sa++;
+	data->bench.total++;
 }
 
-void	swap_b(t_list **b)
+void	swap_b(t_data *data)
 {
-	if (do_swap(b))
-		write(1, "sb\n", 3);
+	if (do_swap(&data->b))
+		mini_printf(1, "sb\n");
+	data->bench.sb++;
+	data->bench.total++;
 }

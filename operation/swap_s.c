@@ -12,9 +12,11 @@
 
 #include "../push_swap.h"
 
-void	swap_s(t_list **a, t_list **b)
+void	swap_s(t_data *data)
 {
-	do_swap(a);
-	do_swap(b);
-	write(1, "ss\n", 3);
+	do_swap(&data->a);
+	do_swap(&data->b);
+	mini_printf(1, "ss\n");
+	data->bench.ss++;
+	data->bench.total++;
 }

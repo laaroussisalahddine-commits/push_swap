@@ -12,15 +12,15 @@
 
 #include "../push_swap.h"
 
-void	swap_content( t_list **lst1, t_list **lst2)
+void	swap_content(t_node **lst1, t_node **lst2)
 {
 	int	content;
 	int	index;
 
-	content = (*lst1)-> content;
-	(*lst1)-> content = (*lst2)-> content;
-	(*lst2)-> content = content;
-	index = (*lst1)-> index;
-	(*lst1)-> index = (*lst2)-> index;
-	(*lst2)-> index = index;
+	content = (*lst1)->content;
+	(*lst1)->content = (*lst2)->content;
+	(*lst2)->content = content;
+	index = (*lst1)->index;
+	(*lst1)->index = (*lst2)->index;
+	(*lst2)->index = index;
 }

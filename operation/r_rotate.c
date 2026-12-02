@@ -12,11 +12,11 @@
 
 #include "../push_swap.h"
 
-int	do_r_rotate(t_list **lst)
+int	do_r_rotate(t_node **lst)
 {
-	t_list	*last_node;
-	t_list	*current;
-	t_list	*new_node;
+	t_node	*last_node;
+	t_node	*current;
+	t_node	*new_node;
 	int		content;
 	int		index;
 
@@ -24,8 +24,8 @@ int	do_r_rotate(t_list **lst)
 		return (0);
 	current = *lst;
 	last_node = ft_lstlast(current);
-	content = last_node -> content;
-	index = last_node -> index;
+	content = last_node->content;
+	index = last_node->index;
 	new_node = ft_lstnew(content, index);
 	if (!new_node)
 		return (0);
@@ -34,14 +34,18 @@ int	do_r_rotate(t_list **lst)
 	return (1);
 }
 
-void	r_rotate_a(t_list **a)
+void	r_rotate_a(t_data *data)
 {
-	if (do_r_rotate(a))
-		write(1, "rra\n", 4);
+	if (do_r_rotate(&data->a))
+		mini_printf(1, "rra\n");
+	data->bench.rra++;
+	data->bench.total++;
 }
 
-void	r_rotate_b(t_list **b)
+void	r_rotate_b(t_data *data)
 {
-	if (do_r_rotate(b))
-		write(1, "rrb\n", 4);
+	if (do_r_rotate(&data->b))
+		mini_printf(1, "rrb\n");
+	data->bench.rrb++;
+	data->bench.total++;
 }

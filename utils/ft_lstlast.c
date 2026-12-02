@@ -12,16 +12,16 @@
 
 #include "../push_swap.h"
 
-t_list	*ft_lstlast(t_list *lst)
+t_node	*ft_lstlast(t_node *lst)
 {
-	t_list	*current;
+	t_node	*current;
 
 	if (!lst)
 		return (NULL);
 	while (lst != NULL)
 	{
 		current = lst;
-		lst = lst -> next;
+		lst = lst->next;
 	}
 	return (current);
 }

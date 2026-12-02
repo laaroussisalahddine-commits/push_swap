@@ -12,9 +12,11 @@
 
 #include "../push_swap.h"
 
-void	rotate_r(t_list **a, t_list **b)
+void	rotate_r(t_data *data)
 {
-	do_rotate(a);
-	do_rotate(b);
-	write(1, "rr\n", 3);
+	do_rotate(&data->a);
+	do_rotate(&data->b);
+	mini_printf(1, "rr\n");
+	data->bench.rrr++;
+	data->bench.total++;
 }

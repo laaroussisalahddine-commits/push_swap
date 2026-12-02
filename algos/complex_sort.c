@@ -6,37 +6,58 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 19:21:22 by slaarous          #+#    #+#             */
-/*   Updated: 2026/11/30 21:30:36 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/01 19:56:34 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static int max_bits(int size)
+static void	sort_tree(t_data *data, int max_index)
 {
-	int	i;
+	int	pos;
 
-	i = 0;
-	while (size > 0)
-	{
-		size /= 2;
-		i++;
-	}
-	return (i);
+	pos = find_pos(data->a, max_index);
+	if (pos == 0)
+		rotate_a(data);
+	else if (pos == 1)
+		r_rotate_a(data);
+	if (data->a->content > data->a->next->content)
+		swap_a(data);
 }
 
-void	complex_sort(t_list **a, t_list **b)
+static void	sort_five(t_data *data)
 {
-	int		size;
-	int		max_bit;
-	int		i;
-	int		j;
+	int	pos;
+	int	size;
+	int	i;
 
-	size = ft_lstsize(*a);
-	if (size == -1)
-		return ;
-	initial_list(a);
-	set_index(a, size);
+	i = -1;
+	while (++i < 2)
+	{
+		size = ft_lstsize(data->a);
+		pos = find_pos(data->a, i);
+		if (pos <= size / 2)
+			while (pos-- > 0)
+				rotate_a(data);
+		else
+		{
+			pos = size - pos;
+			while (pos-- > 0)
+				r_rotate_a(data);
+		}
+		push_b(data);
+	}
+	sort_tree(data, 4);
+	push_a(data);
+	push_a(data);
+}
+
+static void	complexe_sort(t_data *data, int size)
+{
+	int	max_bit;
+	int	i;
+	int	j;
+
 	max_bit = max_bits(size - 1);
 	i = -1;
 	while (++i < max_bit)
@@ -44,12 +65,28 @@ void	complex_sort(t_list **a, t_list **b)
 		j = 0;
 		while (j++ < size)
 		{
-			if ((*a)->index >> i & 1)
-				rotate_a(a);
+			if (data->a->index >> i & 1)
+				rotate_a(data);
 			else
-				push_b(a, b);
+				push_b(data);
 		}
-		while (*b)
-			push_a(a, b);
+		while (data->b)
+			push_a(data);
 	}
+}
+
+void	complex_sort(t_data *data)
+{
+	int	size;
+
+	size = ft_lstsize(data->a);
+	if (size == -1)
+		return ;
+	set_index(&data->a, size);
+	if (size == 3)
+		sort_tree(data, size - 1);
+	else if (size == 5)
+		sort_five(data);
+	else
+		complexe_sort(data, size);
 }

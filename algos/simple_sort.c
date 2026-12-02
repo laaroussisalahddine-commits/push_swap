@@ -12,27 +12,28 @@
 
 #include "../push_swap.h"
 
-void	simple_sort(t_list **a, t_list **b)
+void	simple_sort(t_data *data)
 {
-	int				pos;
-	int				i;
-	int				size;
-	int				index;
+	int	pos;
+	int	i;
+	int	size;
+	int	index;
 
-	size = ft_lstsize(*a);
-	set_index(a, size);
+	size = ft_lstsize(data->a);
+	set_index(&data->a, size);
 	index = 0;
-	while (*a)
+	while (data->a)
 	{
-		pos = find_pos(*a, index);
+		pos = find_pos(data->a, index);
 		if (pos == -1)
 			return ;
 		while (pos-- > 0)
-			rotate_a(a);
-		push_b(a, b);
+			rotate_a(data);
+		push_b(data);
 		index++;
 	}
 	i = 0;
 	while (i++ < size)
-		push_a(a, b);
+		push_a(data);
 }
+	

@@ -12,13 +12,13 @@
 
 #include "../push_swap.h"
 
-void	ft_lstdelfirst(t_list **lst)
+void	ft_lstdelfirst(t_node **lst)
 {
-	t_list	*current;
+	t_node	*current;
 
 	if (!lst || !*lst)
 		return ;
 	current = *lst;
-	*lst = current -> next;
-	free (current);
+	*lst = current->next;
+	free(current);
 }

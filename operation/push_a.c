@@ -12,28 +12,30 @@
 
 #include "../push_swap.h"
 
-void	push_a(t_list **a, t_list **b)
+void	push_a(t_data *data)
 {
-	t_list	*current;
-	t_list	*new;
+	t_node	*current;
+	t_node	*new;
 	int		content;
 	int		index;
 
-	if (!b || !*b)
+	if (!data || !data->b)
 		return ;
-	current = *b;
-	content = current -> content;
-	index = current -> index;
+	current = data->b;
+	content = current->content;
+	index = current->index;
 	new = ft_lstnew(content, index);
 	if (!new)
 		return ;
-	ft_lstadd_front(a, new);
-	if (ft_lstsize(*b) == 1)
+	ft_lstadd_front(&data->a, new);
+	if (ft_lstsize(data->b) == 1)
 	{
-		ft_lstdelfirst(b);
-		*b = NULL;
+		ft_lstdelfirst(&data->b);
+		data->b = NULL;
 	}
 	else
-		ft_lstdelfirst(b);
-	write(1, "pa\n", 3);
+		ft_lstdelfirst(&data->b);
+	mini_printf(1, "pa\n");
+	data->bench.pa++;
+	data->bench.total++; 
 }

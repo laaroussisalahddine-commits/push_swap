@@ -12,19 +12,27 @@
 
 #include "../push_swap.h"
 
-void	ft_lstdellast(t_list **lst, t_list *last_node)
+void	ft_lstdellast(t_node **lst, t_node *last_node)
 {
-	t_list	*current;
+	t_node	*current;
 
 	if (!lst || !*lst || !last_node)
 		return ;
-	current = *lst;
-	while (current)
+	if (*lst == last_node && !last_node->next)
 	{
-		if (current -> next == last_node)
-			current -> next = NULL;
-		current = current -> next;
+		free(*lst);
+		*lst = NULL;
+		return ;
 	}
-	free (last_node);
-	last_node = NULL;
+	current = *lst;
+	while (current->next)
+	{
+		if (current->next == last_node && !last_node->next)
+		{
+			current->next = NULL;
+			free(last_node);
+			return ;
+		}
+		current = current->next;
+	}
 }

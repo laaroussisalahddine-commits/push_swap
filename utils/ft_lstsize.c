@@ -12,9 +12,9 @@
 
 #include "../push_swap.h"
 
-unsigned int	ft_lstsize(t_list *lst)
+int	ft_lstsize(t_node *lst)
 {
-	unsigned int	count;
+	int	count;
 
 	if (!lst)
 		return (-1);
@@ -22,7 +22,7 @@ unsigned int	ft_lstsize(t_list *lst)
 	while (lst != NULL)
 	{
 		count++;
-		lst = lst -> next;
+		lst = lst->next;
 	}
 	return (count);
 }
