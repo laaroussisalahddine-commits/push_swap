@@ -1,0 +1,76 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   checker_bonus.h                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 18:46:20 by slaarous          #+#    #+#             */
+/*   Updated: 2026/12/02 18:47:03 by slaarous         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef CHECKER_BONUS_H
+# define CHECKER_BONUS_H
+
+# include <unistd.h>
+# include <stdlib.h>
+
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 42
+# endif
+
+typedef struct s_stack
+{
+	int				content;
+	struct s_stack	*next;
+}	t_stack;
+
+typedef struct s_data
+{
+	t_stack	*a;
+	t_stack	*b;
+}	t_data;
+
+/* Parsing */
+void	parse_args(t_data *data, int argc, char **argv);
+int		is_valid_number(char *str);
+long	ft_atol(char *str);
+int		has_duplicate(t_stack *stack, int content);
+
+/* Stack utils */
+t_stack	*new_node(int content);
+void	stack_add_back(t_stack **stack, t_stack *node);
+int		stack_size(t_stack *stack);
+void	free_stack(t_stack **stack);
+int		is_sorted(t_stack *stack);
+
+/* Swap */
+void	sa(t_data *data);
+void	sb(t_data *data);
+void	ss(t_data *data);
+
+/* Push */
+void	pa(t_data *data);
+void	pb(t_data *data);
+
+/* Rotate */
+void	ra(t_data *data);
+void	rb(t_data *data);
+void	rr(t_data *data);
+
+/* Reverse rotate */
+void	rra(t_data *data);
+void	rrb(t_data *data);
+void	rrr(t_data *data);
+
+/* Checker */
+void	read_instructions(t_data *data);
+int		execute_instruction(t_data *data, char *line);
+void	check_result(t_data *data);
+void	checker_error(t_data *data);
+
+/* Get next line */
+char	*get_next_line(int fd);
+
+#endif
