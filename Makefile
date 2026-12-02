@@ -10,7 +10,8 @@ ALGOS = algos/simple_sort.c \
 		algos/adaptive_sort.c
 
 HELPER = helper/ft_atoi.c \
-		 helper/mini_printf.c
+		 helper/mini_printf.c \
+		 helper/ft_split.c
 
 INIT = initialization/init_data.c \
 		initialization/set_index.c
@@ -35,7 +36,6 @@ PARSING = parsing/has_duplicate.c \
 		  parsing/validate_flags.c
 
 UTILS = utils/ft_calcule_sqrt.c \
-		utils/ft_initial_index.c \
 		utils/ft_lstadd_back.c \
 		utils/ft_lstadd_front.c \
 		utils/ft_lstdelfirst.c \
@@ -45,9 +45,11 @@ UTILS = utils/ft_calcule_sqrt.c \
 		utils/ft_lstsize.c \
 		utils/ft_swap_content.c \
 		utils/ft_utils.c \
-		utils/ft_cal_disorder.c
+		utils/ft_strlen.c
 
 BENCHMARK = benchmark/print_bench.c \
+
+DISORDER = disorder/disorder.c \
 
 SRC = push_swap.c \
 	  $(ALGOS) \
@@ -57,7 +59,8 @@ SRC = push_swap.c \
 	  $(OPERATIONS) \
 	  $(PARSING) \
 	  $(UTILS) \
-	  $(BENCHMARK)
+	  $(BENCHMARK) \
+	  $(DISORDER)
 
 OBJ = $(SRC:.c=.o)
 

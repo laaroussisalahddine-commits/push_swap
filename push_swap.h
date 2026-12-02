@@ -135,7 +135,7 @@ int				max_bits(int size);
 
 /* ===================== DISORDER METRIC ====================== */
 
-double			compute_disorder(t_node *lst);
+void	compute_disorder(t_data *data, t_node *lst);
 
 /* ==================== SORTING ALGORITHMS ==================== */
 
@@ -162,5 +162,6 @@ int				ft_isdigit(int c);
 int				ft_strncmp(const char *s1, const char *s2, size_t n);
 char			**ft_split(char const *s, char c);
 int				count_word(char const *s, char c);
+size_t			ft_strlen(const char *s);
 
 #endif

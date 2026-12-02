@@ -1,27 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_cal_disorder.c                                  :+:      :+:    :+:   */
+/*   disorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 14:07:22 by marvin            #+#    #+#             */
-/*   Updated: 2026/12/01 14:07:22 by marvin           ###   ########.fr       */
+/*   Created: 2026/12/02 12:36:14 by slaarous          #+#    #+#             */
+/*   Updated: 2026/12/02 12:56:36 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-double	compute_disorder(t_list *a)
+void	compute_disorder(t_data *data, t_node *lst)
 {
-	t_list	*current;
-	t_list	*next;
+	t_node	*current;
+	t_node	*next;
 	int		mistakes;
 	int		total_pairs;
 
 	mistakes = 0;
 	total_pairs = 0;
-	current = a;
+	current = lst;
 	while (current)
 	{
 		next = current->next;
@@ -35,6 +35,7 @@ double	compute_disorder(t_list *a)
 		current = current->next;
 	}
 	if (total_pairs == 0)
-		return (0.0);
-	return ((double)mistakes / total_pairs);
+		data->disorder = 0.0;
+	else
+		data->disorder = (double)mistakes / total_pairs;
 }

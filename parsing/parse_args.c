@@ -6,13 +6,13 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:35:44 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 12:24:50 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:55:33 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static void	ft_append(t_data *data, char *spl, int *j)
+static void	ft_append(t_data *data, char **spl, int *j)
 {
 	t_node	*node;
 	int		number;
@@ -43,7 +43,7 @@ static void	ft_check(t_data *data, int ac, char **av)
 		if (!spl)
 			exit_error(data);
 		j = -1;
-		while (++j < count_word(spl, ' '))
+		while (++j < count_word(*spl, ' '))
 		{
 			if (spl[j][0] == '-' && spl[j][1] == '-')
 				parse_flags(data, spl[j]);

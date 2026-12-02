@@ -6,7 +6,7 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:47:04 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 12:22:38 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:02:52 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 
 static int	len_word(char const *s, char c, int start);
 static void	free_split(char **arr, int j);
+static char	*ft_substr(char const *s, unsigned int start, size_t len);
+static char	*ft_strdup(const char *s);
 
 char	**ft_split(char const *s, char c)
 {
@@ -42,6 +44,49 @@ char	**ft_split(char const *s, char c)
 	}
 	arr[i] = NULL;
 	return (arr);
+}
+
+static char	*ft_strdup(const char *s)
+{
+	int		i;
+	char	*copy;
+
+	copy = (char *)malloc(ft_strlen(s) + 1);
+	if (!copy)
+		return (NULL);
+	i = 0;
+	while (s[i])
+	{
+		copy[i] = s[i];
+		i++;
+	}
+	copy[i] = 0;
+	return (copy);
+}
+
+static char	*ft_substr(char const *s, unsigned int start, size_t len)
+{
+	size_t	i;
+	char	*new;
+
+	if (!s)
+		return (NULL);
+	if (start >= ft_strlen(s))
+		return (ft_strdup(""));
+	if (len > ft_strlen(s) - start)
+		len = ft_strlen(s) - start;
+	new = (char *)malloc(len + 1);
+	if (!new)
+		return (NULL);
+	i = 0;
+	while (i < len)
+	{
+		new[i] = s[start];
+		i++;
+		start++;
+	}
+	new[i] = 0;
+	return (new);
 }
 
 static int	len_word(char const *s, char c, int start)
