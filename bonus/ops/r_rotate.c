@@ -18,19 +18,17 @@ int	do_r_rotate(t_stack **lst)
 	t_stack	*current;
 	t_stack	*new_node;
 	int		content;
-	int		index;
 
-	if (!lst || !*lst || ft_lstsize(*lst) == 1)
+	if (!lst || !*lst || stack_size(*lst) == 1)
 		return (0);
 	current = *lst;
-	last_node = ft_lstlast(current);
+	last_node = stack_lst(current);
 	content = last_node->content;
-	index = last_node->index;
-	new_node = ft_lstnew(content, index);
+	new_node = new_node(content, index);
 	if (!new_node)
 		return (0);
-	ft_lstdellast(lst, last_node);
-	ft_lstadd_front(lst, new_node);
+	stackdellast(lst, last_node);
+	stack_add_front(lst, new_node);
 	return (1);
 }
 

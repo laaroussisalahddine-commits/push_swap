@@ -17,23 +17,21 @@ void	pa(t_data *data)
 	t_stack	*current;
 	t_stack	*new;
 	int		content;
-	int		index;
 
 	if (!data || !data->b)
 		return ;
 	current = data->b;
 	content = current->content;
-	index = current->index;
-	new = ft_lstnew(content, index);
+	new = new_node(content);
 	if (!new)
 		return ;
-	ft_lstadd_front(&data->a, new);
-	if (ft_lstsize(data->b) == 1)
+	stack_add_front(&data->a, new);
+	if (stack_size(data->b) == 1)
 	{
-		ft_lstdelfirst(&data->b);
+		stackdelfirst(&data->b);
 		data->b = NULL;
 	}
 	else
-		ft_lstdelfirst(&data->b);
+		stackdelfirst(&data->b);
 	mini_printf(1, "pa\n");
 }

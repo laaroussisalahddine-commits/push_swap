@@ -14,9 +14,9 @@
 
 int	do_swap(t_stack **lst)
 {
-	if (!lst || !*lst || ft_lstsize(*lst) == 1)
+	if (!lst || !*lst || stack_size(*lst) == 1)
 		return (0);
-	swap_content(lst, &(*lst)->next);
+	swap(lst, &(*lst)->next);
 	return (1);
 }
 

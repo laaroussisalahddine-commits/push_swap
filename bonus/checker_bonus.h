@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   checker_bonus.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:46:20 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 19:28:10 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/02 20:44:25 by yben-abd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,9 +41,14 @@ int		has_duplicate(t_stack *stack);
 /* Stack utils */
 t_stack	*new_node(int content);
 void	stack_add_back(t_stack **stack, t_stack *node);
+void	stack_add_front(t_stack **stack, t_stack *node);
 int		stack_size(t_stack *stack);
 void	free_stack(t_stack **stack);
 int		is_sorted(t_stack *stack);
+void	stackdellast(t_stack **stack, t_stack *last_node);
+void	stackdelfirst(t_stack **stack);
+t_stack	*stacklst(t_stack *stack);
+void	swap(t_stack **lst1, t_stack **lst2);
 
 /* Swap */
 void	sa(t_data *data);

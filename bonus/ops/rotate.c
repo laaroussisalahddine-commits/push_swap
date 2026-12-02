@@ -17,17 +17,15 @@ int	do_rotate(t_stack **lst)
 	t_stack	*current;
 	t_stack	*new_node;
 	int		content;
-	int		index;
 
-	if (!lst || !*lst || ft_lstsize(*lst) == 1)
+	if (!lst || !*lst || stack_size(*lst) == 1)
 		return (0);
 	current = *lst;
 	content = current->content;
-	index = current->index;
-	new_node = ft_lstnew(content, index);
+	new_node = new_node(content, index);
 	if (!new_node)
 		return (0);
-	ft_lstadd_back(lst, new_node);
+	stack_add_back(lst, new_node);
 	*lst = current->next;
 	free(current);
 	return (1);

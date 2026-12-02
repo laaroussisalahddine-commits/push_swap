@@ -17,23 +17,22 @@ void	pb(t_data *data)
 	t_stack	*current;
 	t_stack	*new;
 	int		content;
-	int		index;
 
 	if (!data || !data->a)
 		return ;
 	current = data->a;
 	content = current->content;
 	index = current->index;
-	new = ft_lstnew(content, index);
+	new = new_node(content, index);
 	if (!new)
 		return ;
-	ft_lstadd_front(&data->b, new);
-	if (ft_lstsize(data->a) == 1)
+	stack_add_front(&data->b, new);
+	if (stack_size(data->a) == 1)
 	{
-		ft_lstdelfirst(&data->a);
+		stack_add_front(&data->a);
 		data->a = NULL;
 	}
 	else
-		ft_lstdelfirst(&data->a);
+		stack_add_front(&data->a);
 	mini_printf(1, "pb\n");
 }
