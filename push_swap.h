@@ -16,6 +16,7 @@
 # include <unistd.h>
 # include <stdlib.h>
 # include <stdarg.h>
+#include <stdio.h> // msaaaaah 3ndk dnsaaahaaa
 
 /* ======================== STRATEGIES ======================== */
 

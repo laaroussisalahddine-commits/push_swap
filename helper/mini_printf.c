@@ -6,11 +6,33 @@
 /*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:40:42 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 15:52:05 by yben-abd         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:17:24 by yben-abd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+
+static void	ft_putnbr_float_fd(double nb, int fd)
+{
+	int			n;
+	char		c;
+	int			div;
+	int i;
+
+	n = nb * 10000;
+	div = 1000;
+	i = 0;
+	while (n > 0)
+	{
+		if (i == 2)
+			write (fd, ".", 1);
+		c = n / div + '0';
+		write(fd, &c, 1);
+		n %= div;
+		div /= 10;
+		i++;
+	}
+}
 
 static void	ft_putstr_fd(char *str, int fd)
 {
@@ -48,6 +70,8 @@ static void	print_format(char c, va_list *args, int fd)
 		ft_putnbr_fd(va_arg(*args, int), fd);
 	else if (c == '%')
 		write(fd, "%", 1);
+	else if (c == 'f')
+		ft_putnbr_float_fd(va_arg(*args, double), fd);
 }
 
 void	mini_printf(int fd, const char *format, ...)
