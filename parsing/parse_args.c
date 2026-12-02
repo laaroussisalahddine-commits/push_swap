@@ -6,22 +6,22 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:35:44 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 12:55:33 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:56:24 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static void	ft_append(t_data *data, char **spl, int *j)
+static void	ft_append(t_data *data, char *spl)
 {
 	t_node	*node;
 	int		number;
 	int		error_overflow;
 
 	error_overflow = 0;
-	if (!is_valid_number(spl[*j]))
+	if (!is_valid_number(spl))
 		exit_error(data);
-	number = ft_atoi(spl[*j], &error_overflow);
+	number = ft_atoi(spl, &error_overflow);
 	if (error_overflow != 0)
 		exit_error(data);
 	node = ft_lstnew(number, -1);
@@ -48,7 +48,7 @@ static void	ft_check(t_data *data, int ac, char **av)
 			if (spl[j][0] == '-' && spl[j][1] == '-')
 				parse_flags(data, spl[j]);
 			else
-				ft_append(data, spl, &j);
+				ft_append(data, spl[j]);
 		}
 	}
 }

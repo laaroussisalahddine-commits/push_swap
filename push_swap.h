@@ -135,7 +135,7 @@ int				max_bits(int size);
 
 /* ===================== DISORDER METRIC ====================== */
 
-void	compute_disorder(t_data *data, t_node *lst);
+void			compute_disorder(t_data *data, t_node *lst);
 
 /* ==================== SORTING ALGORITHMS ==================== */
 

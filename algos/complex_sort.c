@@ -6,7 +6,7 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 19:21:22 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/01 19:56:34 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:27:01 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,6 @@ void	complex_sort(t_data *data)
 	size = ft_lstsize(data->a);
 	if (size == -1)
 		return ;
-	set_index(&data->a, size);
 	if (size == 3)
 		sort_tree(data, size - 1);
 	else if (size == 5)

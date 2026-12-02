@@ -6,7 +6,7 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:27:05 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/01 21:14:37 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:53:37 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int	is_valid_number(char *str)
 		if ((str[i] >= '0' && str[i] <= '9'))
 			valide = 1;
 		else
-			valide = 0;
+			return (0);
 		i++;
 	}
 	return (valide);

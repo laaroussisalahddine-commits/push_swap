@@ -98,7 +98,6 @@ void	medium_sort(t_data *data)
 			swap_a(data);
 		return ;
 	}
-	set_index(&data->a, size);
 	chunk = ft_calculate_sqrt(size);
 	send_to_b(data, chunk);
 	return_to_a(data);

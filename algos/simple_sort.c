@@ -20,7 +20,6 @@ void	simple_sort(t_data *data)
 	int	index;
 
 	size = ft_lstsize(data->a);
-	set_index(&data->a, size);
 	index = 0;
 	while (data->a)
 	{
