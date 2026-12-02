@@ -6,7 +6,7 @@
 /*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:24:17 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 16:14:26 by yben-abd         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:18:37 by yben-abd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,8 @@ int	main(int ac, char **av)
 		return (0);
 	init_data(&data);
 	parse_args(&data, ac, av);
+	if (is_sorted(data.a))
+		return (0);
 	set_index(&data.a, ft_lstsize(data.a));
 	if (data.selected == SIMPLE)
 		simple_sort(&data);
