@@ -6,7 +6,7 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:46:20 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 18:47:03 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:58:51 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ typedef struct s_data
 /* Parsing */
 void	parse_args(t_data *data, int argc, char **argv);
 int		is_valid_number(char *str);
-long	ft_atol(char *str);
+int		ft_atoi(const char *str, int *error);
 int		has_duplicate(t_stack *stack, int content);
 
 /* Stack utils */
@@ -70,7 +70,23 @@ int		execute_instruction(t_data *data, char *line);
 void	check_result(t_data *data);
 void	checker_error(t_data *data);
 
-/* Get next line */
+
+/*---------------- Get next line --------------------*/
+
+/*----main function----*/
+char	*read_file(char *stash, int fd);
+char	*extract_line(char *stash);
+char	*update_stash(char *stash, char **line);
 char	*get_next_line(int fd);
+
+/*----helper function----*/
+int		get_search(char	*str, int c);
+size_t	get_strlen(char *str);
+char	*get_alloc(void);
+char	*get_join(char *stash, char *buffer);
+char	*copy_new_stash(char *stash, size_t pos, size_t count);
+
+/*-------------------- Printf --------------------------*/
+void	mini_printf(int fd, const char *format);
 
 #endif

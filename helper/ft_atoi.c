@@ -6,13 +6,13 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 19:04:33 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/01 19:13:15 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:59:14 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static int	ft_check_long(const char *str, int sign, int pos, int *error)
+static int	ft_check_max(const char *str, int sign, int pos, int *error)
 {
 	long	final_number;
 	long	check;
