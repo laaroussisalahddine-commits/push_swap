@@ -45,7 +45,8 @@ UTILS = utils/ft_calcule_sqrt.c \
 		utils/ft_lstsize.c \
 		utils/ft_swap_content.c \
 		utils/ft_utils.c \
-		utils/ft_strlen.c
+		utils/ft_strlen.c \
+		utils/is_sorted.c
 
 BENCHMARK = benchmark/print_bench.c \
 
