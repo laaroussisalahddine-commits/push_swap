@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   mini_printf.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:40:42 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/01 21:46:52 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:52:05 by yben-abd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,8 +46,8 @@ static void	print_format(char c, va_list *args, int fd)
 		ft_putstr_fd(va_arg(*args, char *), fd);
 	else if (c == 'd')
 		ft_putnbr_fd(va_arg(*args, int), fd);
-	else
-		write(1, "%", 1);
+	else if (c == '%')
+		write(fd, "%", 1);
 }
 
 void	mini_printf(int fd, const char *format, ...)

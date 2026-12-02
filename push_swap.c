@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:24:17 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 15:25:49 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:50:03 by yben-abd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@ int	main(int ac, char **av)
 
 	if (ac < 2)
 		return (0);
-	
 	init_data(&data);
 	parse_args(&data, ac, av);
 	set_index(&data.a, ft_lstsize(data.a));

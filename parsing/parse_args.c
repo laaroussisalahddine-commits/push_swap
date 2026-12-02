@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:35:44 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 13:56:24 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:05:21 by yben-abd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ static void	ft_check(t_data *data, int ac, char **av)
 		if (!spl)
 			exit_error(data);
 		j = -1;
-		while (++j < count_word(*spl, ' '))
+		while (++j < count_word(av[i], ' '))
 		{
 			if (spl[j][0] == '-' && spl[j][1] == '-')
 				parse_flags(data, spl[j]);
