@@ -5,18 +5,16 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/31 12:53:20 by slaarous          #+#    #+#             */
-/*   Updated: 2026/11/15 13:05:22 by yben-abd         ###   ########.fr       */
+/*   Created: 2026/12/02 19:02:03 by yben-abd          #+#    #+#             */
+/*   Updated: 2026/12/02 19:02:03 by yben-abd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "../checker_bonus.h"
 
-void	swap_s(t_data *data)
+void	ss(t_data *data)
 {
 	do_swap(&data->a);
 	do_swap(&data->b);
 	mini_printf(1, "ss\n");
-	data->bench.ss++;
-	data->bench.total++;
 }

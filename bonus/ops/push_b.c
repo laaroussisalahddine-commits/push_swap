@@ -3,19 +3,19 @@
 /*                                                        :::      ::::::::   */
 /*   push_b.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 18:43:06 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 18:43:06 by slaarous         ###   ########.fr       */
+/*   Created: 2026/12/02 18:54:53 by yben-abd          #+#    #+#             */
+/*   Updated: 2026/12/02 18:54:53 by yben-abd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "../checker_bonus.h"
 
-void	push_b(t_data *data)
+void	pb(t_data *data)
 {
-	t_node	*current;
-	t_node	*new;
+	t_stack	*current;
+	t_stack	*new;
 	int		content;
 	int		index;
 
@@ -36,6 +36,4 @@ void	push_b(t_data *data)
 	else
 		ft_lstdelfirst(&data->a);
 	mini_printf(1, "pb\n");
-	data->bench.pb++;
-	data->bench.total++;
 }

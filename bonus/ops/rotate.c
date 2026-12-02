@@ -1,21 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   rotate_a.c                                         :+:      :+:    :+:   */
+/*   rotate.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/31 13:01:39 by slaarous          #+#    #+#             */
-/*   Updated: 2026/11/15 13:05:00 by yben-abd         ###   ########.fr       */
+/*   Created: 2026/12/02 19:02:11 by yben-abd          #+#    #+#             */
+/*   Updated: 2026/12/02 19:02:11 by yben-abd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "../checker_bonus.h"
 
-int	do_rotate(t_node **lst)
+int	do_rotate(t_stack **lst)
 {
-	t_node	*current;
-	t_node	*new_node;
+	t_stack	*current;
+	t_stack	*new_node;
 	int		content;
 	int		index;
 
@@ -33,18 +33,14 @@ int	do_rotate(t_node **lst)
 	return (1);
 }
 
-void	rotate_a(t_data *data)
+void	ra(t_data *data)
 {
 	if (do_rotate(&data->a))
 		mini_printf(1, "ra\n");
-	data->bench.ra++;
-	data->bench.total++;
 }
 
-void	rotate_b(t_data *data)
+void	rb(t_data *data)
 {
 	if (do_rotate(&data->b))
 		mini_printf(1, "rb\n");
-	data->bench.rb++;
-	data->bench.total++;
 }
