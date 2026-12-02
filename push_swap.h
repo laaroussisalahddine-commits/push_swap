@@ -1,4 +1,3 @@
-
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
@@ -128,13 +127,11 @@ void			r_rotate_r(t_data *data);
 
 /* ====================== SORTING UTILS ======================= */
 
-int				is_sorted(t_node *lst);
 int				find_pos(t_node *lst, int index);
 void			find_min(t_node *lst, int index);
 void			set_index(t_node **lst, int size);
 int				ft_calculate_sqrt(int nb);
 int				max_bits(int size);
-void			initial_list(t_node **lst);
 
 /* ===================== DISORDER METRIC ====================== */
 
@@ -159,9 +156,11 @@ void			exit_error(t_data *data);
 
 /* ==================== HELPER LIBRARY ======================== */
 
-void	mini_printf(int fd, const char *format, ...);
-int		ft_atoi(const char *str, int *error);
-int		ft_isdigit(int c);
-int		ft_strncmp(const char *s1, const char *s2, size_t n);
+void			mini_printf(int fd, const char *format, ...);
+int				ft_atoi(const char *str, int *error);
+int				ft_isdigit(int c);
+int				ft_strncmp(const char *s1, const char *s2, size_t n);
+char			**ft_split(char const *s, char c);
+int				count_word(char const *s, char c);
 
 #endif

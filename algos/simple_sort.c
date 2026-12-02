@@ -36,4 +36,3 @@ void	simple_sort(t_data *data)
 	while (i++ < size)
 		push_a(data);
 }
-	
