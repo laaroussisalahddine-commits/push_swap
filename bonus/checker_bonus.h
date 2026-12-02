@@ -6,7 +6,7 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:46:20 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 18:58:51 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:28:10 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ typedef struct s_data
 void	parse_args(t_data *data, int argc, char **argv);
 int		is_valid_number(char *str);
 int		ft_atoi(const char *str, int *error);
-int		has_duplicate(t_stack *stack, int content);
+int		has_duplicate(t_stack *stack);
 
 /* Stack utils */
 t_stack	*new_node(int content);
@@ -70,6 +70,11 @@ int		execute_instruction(t_data *data, char *line);
 void	check_result(t_data *data);
 void	checker_error(t_data *data);
 
+/*------ Error ------*/
+
+void	exit_error(t_data *data);
+void	free_data(t_data *data);
+void	free_stack(t_stack **lst);
 
 /*---------------- Get next line --------------------*/
 

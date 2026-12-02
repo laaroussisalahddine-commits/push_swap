@@ -6,7 +6,7 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:35:44 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 19:02:28 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:22:23 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ static void	ft_append(t_data *data, char *spl)
 	ft_lstadd_back(&data->a, node);
 }
 
-static void	ft_check(t_data *data, int ac, char **av)
+void	parse_args(t_data *data, int ac, char **av)
 {
 	char	**spl;
 	int		i;
@@ -46,13 +46,6 @@ static void	ft_check(t_data *data, int ac, char **av)
 		while (++j < count_word(av[i], ' '))
 			ft_append(data, spl[j]);
 	}
-}
-
-void	parse_args(t_data *data, int ac, char **av)
-{
-	ft_check(data, ac, av);
 	if (has_duplicate(data->a))
-		exit_error(data);
-	if (!validate_flags(data))
 		exit_error(data);
 }
