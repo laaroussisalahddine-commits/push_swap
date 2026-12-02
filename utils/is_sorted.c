@@ -6,17 +6,17 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:16:46 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 15:21:57 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:43:17 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-int	is_sorted(t_data *data)
+int	is_sorted(t_node *lst)
 {
 	t_node *current;
 
-	current = data->a;
+	current = lst;
 	while (current)
 	{
 		if (current->next == NULL)

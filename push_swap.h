@@ -132,7 +132,7 @@ void			find_min(t_node *lst, int index);
 void			set_index(t_node **lst, int size);
 int				ft_calculate_sqrt(int nb);
 int				max_bits(int size);
-int				is_sorted(t_data *data);
+int				is_sorted(t_node *lst);
 
 /* ===================== DISORDER METRIC ====================== */
 
