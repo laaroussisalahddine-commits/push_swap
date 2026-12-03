@@ -6,14 +6,13 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:47:04 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 13:02:52 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/03 19:05:41 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
 static int	len_word(char const *s, char c, int start);
-static void	free_split(char **arr, int j);
 static char	*ft_substr(char const *s, unsigned int start, size_t len);
 static char	*ft_strdup(const char *s);
 
@@ -102,15 +101,20 @@ static int	len_word(char const *s, char c, int start)
 	return (len);
 }
 
-static void	free_split(char **arr, int x)
+void	free_split(char **arr, int x)
 {
 	int	i;
 
-	i = 0;
-	while (i < x)
+	if (!arr || !*arr)
+		return ;
+	else
 	{
-		free(arr[i]);
-		i++;
+		i = 0;
+		while (i < x)
+		{
+			free(arr[i]);
+			i++;
+		}
+		free(arr);
 	}
-	free(arr);
 }

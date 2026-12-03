@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
+/*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:35:44 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 16:05:21 by yben-abd         ###   ########.fr       */
+/*   Updated: 2026/12/03 19:01:44 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,24 +32,26 @@ static void	ft_append(t_data *data, char *spl)
 
 static void	ft_check(t_data *data, int ac, char **av)
 {
-	char	**spl;
 	int		i;
 	int		j;
 
 	i = 0;
 	while (++i < ac)
 	{
-		spl = ft_split(av[i], ' ');
-		if (!spl)
+		data->count_spl = count_word(av[i], ' ');
+		data->spl = ft_split(av[i], ' ');
+		if (!data->spl || !data->count_spl)
 			exit_error(data);
 		j = -1;
-		while (++j < count_word(av[i], ' '))
+		while (++j < data->count_spl)
 		{
-			if (spl[j][0] == '-' && spl[j][1] == '-')
-				parse_flags(data, spl[j]);
+			if (data->spl[j][0] == '-' && data->spl[j][1] == '-')
+				parse_flags(data, data->spl[j]);
 			else
-				ft_append(data, spl[j]);
+				ft_append(data, data->spl[j]);
 		}
+		free_split(data->spl, data->count_spl);
+		data->spl = NULL;
 	}
 }
 

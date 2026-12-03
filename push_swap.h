@@ -70,6 +70,8 @@ typedef struct s_data
 	double		disorder;
 	t_bench		bench;
 	t_flags		flags;
+	char		**spl;
+	int			count_spl;
 }	t_data;
 
 /* ====================== INITIALIZATION ====================== */
@@ -154,6 +156,7 @@ void			print_bench(t_data *data);
 void			free_stack(t_node **lst);
 void			free_data(t_data *data);
 void			exit_error(t_data *data);
+void			free_split(char **arr, int x);
 
 /* ==================== HELPER LIBRARY ======================== */
 
