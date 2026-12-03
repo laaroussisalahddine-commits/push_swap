@@ -28,9 +28,9 @@ void	pb(t_data *data)
 	stack_add_front(&data->b, new);
 	if (stack_size(data->a) == 1)
 	{
-		stack_add_front(&data->a, new);
+		stackdelfirst(&data->a);
 		data->a = NULL;
 	}
 	else
-		stack_add_front(&data->a, new);
+		stackdelfirst(&data->a);
 }

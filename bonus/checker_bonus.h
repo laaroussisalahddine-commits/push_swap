@@ -6,7 +6,7 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:46:20 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 21:53:26 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/03 19:12:56 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,10 @@ typedef struct s_stack
 
 typedef struct s_data
 {
-	t_stack	*a;
-	t_stack	*b;
+	t_stack		*a;
+	t_stack		*b;
+	char		**spl;
+	int			count_spl;
 }	t_data;
 
 /* Parsing */
@@ -55,6 +57,7 @@ int		ft_strncmp(const char *s1, const char *s2, size_t n);
 size_t	ft_strlen(const char *s);
 char	**ft_split(char const *s, char c);
 int		count_word(char const *s, char c);
+void	free_split(char **art, int x);
 
 /* Swap */
 int		do_swap(t_stack **lst);

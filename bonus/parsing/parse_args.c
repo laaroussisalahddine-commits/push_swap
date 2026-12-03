@@ -6,7 +6,7 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:35:44 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 21:40:22 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/03 19:11:45 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,19 +32,22 @@ static void	ft_append(t_data *data, char *spl)
 
 void	parse_args(t_data *data, int ac, char **av)
 {
-	char	**spl;
 	int		i;
 	int		j;
 
 	i = 0;
+	j = 0;
 	while (++i < ac)
 	{
-		spl = ft_split(av[i], ' ');
-		if (!spl)
+		data->count_spl = count_word(av[i], ' ');
+		data->spl = ft_split(av[i], ' ');
+		if (!data->spl || !data->count_spl)
 			exit_error(data);
 		j = -1;
-		while (++j < count_word(av[i], ' '))
-			ft_append(data, spl[j]);
+		while (++j < data->count_spl)
+				ft_append(data, data->spl[j]);
+		free_split(data->spl, data->count_spl);
+		data->spl = NULL;
 	}
 	if (has_duplicate(data->a))
 		exit_error(data);
