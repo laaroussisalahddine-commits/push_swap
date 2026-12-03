@@ -1,18 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   execute_instruction.c                              :+:      :+:    :+:   */
+/*   initial_data.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 19:28:38 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 19:30:26 by slaarous         ###   ########.fr       */
+/*   Created: 2026/12/02 21:20:31 by slaarous          #+#    #+#             */
+/*   Updated: 2026/12/02 21:54:11 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../checker_bonus.h"
 
-int		execute_instruction(t_data *data, char *line)
+void	init_data(t_data *data)
 {
-	
+	data->a = NULL;
+	data->b = NULL;
 }

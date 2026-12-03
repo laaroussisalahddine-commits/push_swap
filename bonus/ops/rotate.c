@@ -15,17 +15,17 @@
 int	do_rotate(t_stack **lst)
 {
 	t_stack	*current;
-	t_stack	*new_node;
+	t_stack	*node;
 	int		content;
 
 	if (!lst || !*lst || stack_size(*lst) == 1)
 		return (0);
 	current = *lst;
 	content = current->content;
-	new_node = new_node(content, index);
-	if (!new_node)
+	node = new_node(content);
+	if (!node)
 		return (0);
-	stack_add_back(lst, new_node);
+	stack_add_back(lst, node);
 	*lst = current->next;
 	free(current);
 	return (1);
@@ -33,12 +33,10 @@ int	do_rotate(t_stack **lst)
 
 void	ra(t_data *data)
 {
-	if (do_rotate(&data->a))
-		mini_printf(1, "ra\n");
+	do_rotate(&data->a);
 }
 
 void	rb(t_data *data)
 {
-	if (do_rotate(&data->b))
-		mini_printf(1, "rb\n");
+	do_rotate(&data->b);
 }

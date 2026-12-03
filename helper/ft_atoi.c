@@ -6,7 +6,7 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 19:04:33 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 18:59:14 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/02 21:37:34 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,5 +49,5 @@ int	ft_atoi(const char *str, int *error)
 			sign = -1;
 		i++;
 	}
-	return (ft_check_long(str, sign, i, error));
+	return (ft_check_max(str, sign, i, error));
 }

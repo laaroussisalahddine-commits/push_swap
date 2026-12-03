@@ -22,17 +22,15 @@ void	pb(t_data *data)
 		return ;
 	current = data->a;
 	content = current->content;
-	index = current->index;
-	new = new_node(content, index);
+	new = new_node(content);
 	if (!new)
 		return ;
 	stack_add_front(&data->b, new);
 	if (stack_size(data->a) == 1)
 	{
-		stack_add_front(&data->a);
+		stack_add_front(&data->a, new);
 		data->a = NULL;
 	}
 	else
-		stack_add_front(&data->a);
-	mini_printf(1, "pb\n");
+		stack_add_front(&data->a, new);
 }

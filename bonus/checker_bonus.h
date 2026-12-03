@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   checker_bonus.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
+/*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:46:20 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 20:44:25 by yben-abd         ###   ########.fr       */
+/*   Updated: 2026/12/02 21:53:26 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,10 +47,17 @@ void	free_stack(t_stack **stack);
 int		is_sorted(t_stack *stack);
 void	stackdellast(t_stack **stack, t_stack *last_node);
 void	stackdelfirst(t_stack **stack);
-t_stack	*stacklst(t_stack *stack);
+t_stack	*stacklast(t_stack *stack);
 void	swap(t_stack **lst1, t_stack **lst2);
+void	init_data(t_data *data);
+int		ft_isdigit(int c);
+int		ft_strncmp(const char *s1, const char *s2, size_t n);
+size_t	ft_strlen(const char *s);
+char	**ft_split(char const *s, char c);
+int		count_word(char const *s, char c);
 
 /* Swap */
+int		do_swap(t_stack **lst);
 void	sa(t_data *data);
 void	sb(t_data *data);
 void	ss(t_data *data);
@@ -60,11 +67,13 @@ void	pa(t_data *data);
 void	pb(t_data *data);
 
 /* Rotate */
+int		do_rotate(t_stack **lst);
 void	ra(t_data *data);
 void	rb(t_data *data);
 void	rr(t_data *data);
 
 /* Reverse rotate */
+int		do_r_rotate(t_stack **lst);
 void	rra(t_data *data);
 void	rrb(t_data *data);
 void	rrr(t_data *data);
@@ -73,7 +82,6 @@ void	rrr(t_data *data);
 void	read_instructions(t_data *data);
 int		execute_instruction(t_data *data, char *line);
 void	check_result(t_data *data);
-void	checker_error(t_data *data);
 
 /*------ Error ------*/
 

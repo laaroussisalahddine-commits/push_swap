@@ -1,28 +1,26 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   free_stack.c                                       :+:      :+:    :+:   */
+/*   checker.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 18:48:09 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 19:17:12 by slaarous         ###   ########.fr       */
+/*   Created: 2026/12/02 21:18:54 by slaarous          #+#    #+#             */
+/*   Updated: 2026/12/02 21:28:08 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../checker_bonus.h"
+#include "checker_bonus.h"
 
-void	free_stack(t_stack **lst)
+int	main(int ac, char **av)
 {
-	t_stack	*temp;
+	t_data	data;
 
-	if (!lst)
-		return ;
-	while (*lst)
-	{
-		temp = (*lst)->next;
-		free(*lst);
-		*lst = temp;
-	}
-	*lst = NULL;
+	if (ac < 2)
+		return (0);
+	init_data(&data);
+	parse_args(&data, ac, av);
+	read_instructions(&data);
+	check_result(&data);
+	free_data(&data);
 }

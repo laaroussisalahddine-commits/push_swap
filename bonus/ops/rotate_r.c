@@ -16,5 +16,4 @@ void	rr(t_data *data)
 {
 	do_rotate(&data->a);
 	do_rotate(&data->b);
-	mini_printf(1, "rr\n");
 }

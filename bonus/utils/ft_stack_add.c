@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_stack_add.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
+/*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 19:20:11 by yben-abd          #+#    #+#             */
-/*   Updated: 2026/12/02 19:45:27 by yben-abd         ###   ########.fr       */
+/*   Updated: 2026/12/02 21:54:02 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ void	stack_add_back(t_stack **stack, t_stack *node)
 	current->next = node;
 }
 
-void	stack_add_front(t_stack **stack, t_stack *node);
+void	stack_add_front(t_stack **stack, t_stack *node)
 {
 	t_stack	*current;
 

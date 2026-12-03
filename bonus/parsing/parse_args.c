@@ -6,7 +6,7 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:35:44 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 19:22:23 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/02 21:40:22 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static void	ft_append(t_data *data, char *spl)
 	node = new_node(number);
 	if (!node)
 		exit_error(data);
-	ft_lstadd_back(&data->a, node);
+	stack_add_back(&data->a, node);
 }
 
 void	parse_args(t_data *data, int ac, char **av)

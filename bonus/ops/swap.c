@@ -22,12 +22,10 @@ int	do_swap(t_stack **lst)
 
 void	sa(t_data *data)
 {
-	if (do_swap(&data->a))
-		mini_printf(1, "sa\n");
+	do_swap(&data->a);
 }
 
 void	sb(t_data *data)
 {
-	if (do_swap(&data->b))
-		mini_printf(1, "sb\n");
+	do_swap(&data->b);
 }

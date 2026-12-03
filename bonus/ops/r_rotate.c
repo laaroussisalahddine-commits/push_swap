@@ -16,30 +16,28 @@ int	do_r_rotate(t_stack **lst)
 {
 	t_stack	*last_node;
 	t_stack	*current;
-	t_stack	*new_node;
+	t_stack	*node;
 	int		content;
 
 	if (!lst || !*lst || stack_size(*lst) == 1)
 		return (0);
 	current = *lst;
-	last_node = stack_lst(current);
+	last_node = stacklast(current);
 	content = last_node->content;
-	new_node = new_node(content, index);
-	if (!new_node)
+	node = new_node(content);
+	if (!node)
 		return (0);
 	stackdellast(lst, last_node);
-	stack_add_front(lst, new_node);
+	stack_add_front(lst, node);
 	return (1);
 }
 
 void	rra(t_data *data)
 {
-	if (do_r_rotate(&data->a))
-		mini_printf(1, "rra\n");
+	do_r_rotate(&data->a);
 }
 
 void	rrb(t_data *data)
 {
-	if (do_r_rotate(&data->b))
-		mini_printf(1, "rrb\n");
+	do_r_rotate(&data->b);
 }

@@ -33,5 +33,4 @@ void	pa(t_data *data)
 	}
 	else
 		stackdelfirst(&data->b);
-	mini_printf(1, "pa\n");
 }
