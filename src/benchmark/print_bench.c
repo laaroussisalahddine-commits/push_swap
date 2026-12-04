@@ -6,7 +6,7 @@
 /*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:41:20 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 17:46:53 by yben-abd         ###   ########.fr       */
+/*   Updated: 2026/12/04 13:49:46 by yben-abd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static void	ft_strategy(t_data *data)
 
 void	print_bench(t_data *data)
 {
-	mini_printf(2, "[bench] disorder: %f%%\n", data->disorder);
+	mini_printf(2, "[bench] disorder: %f%%\n", (data->disorder * 100));
 	ft_strategy(data);
 	mini_printf(2, "[bench] total_ops: %d\n", data->bench.total);
 	mini_printf(2, "[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n",

@@ -136,7 +136,7 @@ int				ft_calculate_sqrt(int nb);
 int				max_bits(int size);
 int				is_sorted(t_node *lst);
 
-/* ===================== DISORDER METRIC ====================== */
+/* ===================== DISORDER ============================= */
 
 void			compute_disorder(t_data *data, t_node *lst);
 
