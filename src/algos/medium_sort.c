@@ -92,12 +92,6 @@ void	medium_sort(t_data *data)
 	size = ft_lstsize(data->a);
 	if (size < 2)
 		return ;
-	if (size == 2)
-	{
-		if (data->a->content > data->a->next->content)
-			swap_a(data);
-		return ;
-	}
 	chunk = ft_calculate_sqrt(size);
 	send_to_b(data, chunk);
 	return_to_a(data);
