@@ -6,12 +6,11 @@
 /*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 12:29:39 by yben-abd          #+#    #+#             */
-/*   Updated: 2026/12/04 12:29:40 by yben-abd         ###   ########.fr       */
+/*   Updated: 2026/12/04 13:39:09 by yben-abd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../inc/checker_bonus.h"
-
 
 int	get_search(char	*str, int c)
 {

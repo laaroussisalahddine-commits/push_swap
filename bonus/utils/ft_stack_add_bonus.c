@@ -6,7 +6,7 @@
 /*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 19:20:11 by yben-abd          #+#    #+#             */
-/*   Updated: 2026/12/04 12:34:43 by yben-abd         ###   ########.fr       */
+/*   Updated: 2026/12/04 13:37:50 by yben-abd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ static t_stack	*stacklst(t_stack *stack)
 
 void	stack_add_back(t_stack **stack, t_stack *node)
 {
-
 	t_stack	*current;
 
 	if (!stack || !node)

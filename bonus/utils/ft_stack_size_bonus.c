@@ -6,13 +6,13 @@
 /*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 19:22:44 by yben-abd          #+#    #+#             */
-/*   Updated: 2026/12/04 12:34:56 by yben-abd         ###   ########.fr       */
+/*   Updated: 2026/12/04 13:38:10 by yben-abd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../inc/checker_bonus.h"
 
-int		stack_size(t_stack *stack)
+int	stack_size(t_stack *stack)
 {
 	int	count;
 

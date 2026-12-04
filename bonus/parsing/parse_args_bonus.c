@@ -6,7 +6,7 @@
 /*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:35:44 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/04 12:32:57 by yben-abd         ###   ########.fr       */
+/*   Updated: 2026/12/04 13:38:59 by yben-abd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ void	parse_args(t_data *data, int ac, char **av)
 			exit_error(data);
 		j = -1;
 		while (++j < data->count_spl)
-				ft_append(data, data->spl[j]);
+			ft_append(data, data->spl[j]);
 		free_split(data->spl, data->count_spl);
 		data->spl = NULL;
 	}

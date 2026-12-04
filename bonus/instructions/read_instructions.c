@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   read_instructions.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 19:19:41 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 21:28:14 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/04 13:38:35 by yben-abd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	read_instructions(t_data *data)
 {
-	char *line;
+	char	*line;
 
 	line = get_next_line(0);
 	while (line != NULL)
@@ -22,7 +22,7 @@ void	read_instructions(t_data *data)
 		if (!execute_instruction(data, line))
 		{
 			free(line);
-			exit_error(data);	
+			exit_error(data);
 		}
 		free(line);
 		line = get_next_line(0);

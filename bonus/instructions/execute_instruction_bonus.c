@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   execute_instruction.c                              :+:      :+:    :+:   */
+/*   execute_instruction_bonus.c                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 19:28:48 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 21:36:41 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/04 13:38:20 by yben-abd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../inc/checker_bonus.h"
 
-int		execute_instruction(t_data *data, char *line)
+int	execute_instruction(t_data *data, char *line)
 {
 	if (ft_strncmp(line, "sa\n", 4) == 0)
 		sa(data);
