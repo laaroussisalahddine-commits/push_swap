@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../checker_bonus.h"
+#include "../../inc/checker_bonus.h"
 
 void	free_stack(t_stack **stack)
 {

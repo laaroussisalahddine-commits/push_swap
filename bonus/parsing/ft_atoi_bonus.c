@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../checker_bonus.h"
+#include "../../inc/checker_bonus.h"
 
 static int	ft_check_max(const char *str, int sign, int pos, int *error)
 {

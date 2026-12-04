@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../checker_bonus.h"
+#include "../../inc/checker_bonus.h"
 
 int	do_swap(t_stack **lst)
 {

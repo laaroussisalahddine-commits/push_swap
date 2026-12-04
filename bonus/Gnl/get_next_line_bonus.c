@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../checker_bonus.h"
+#include "../../inc/checker_bonus.h"
 
 
 int	get_search(char	*str, int c)

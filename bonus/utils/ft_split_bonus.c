@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../checker_bonus.h"
+#include "../../inc/checker_bonus.h"
 
 static int	len_word(char const *s, char c, int start);
 static char	*ft_substr(char const *s, unsigned int start, size_t len);
