@@ -37,15 +37,19 @@ int	do_r_rotate(t_node **lst)
 void	r_rotate_a(t_data *data)
 {
 	if (do_r_rotate(&data->a))
+	{
 		mini_printf(1, "rra\n");
-	data->bench.rra++;
-	data->bench.total++;
+		data->bench.rra++;
+		data->bench.total++;
+	}
 }
 
 void	r_rotate_b(t_data *data)
 {
 	if (do_r_rotate(&data->b))
+	{
 		mini_printf(1, "rrb\n");
-	data->bench.rrb++;
-	data->bench.total++;
+		data->bench.rrb++;
+		data->bench.total++;
+	}
 }

@@ -23,15 +23,18 @@ int	do_swap(t_node **lst)
 void	swap_a(t_data *data)
 {
 	if (do_swap(&data->a))
+	{
 		mini_printf(1, "sa\n");
-	data->bench.sa++;
-	data->bench.total++;
+		data->bench.sa++;
+		data->bench.total++;
+	}
 }
-
 void	swap_b(t_data *data)
 {
 	if (do_swap(&data->b))
+	{
 		mini_printf(1, "sb\n");
-	data->bench.sb++;
-	data->bench.total++;
+		data->bench.sb++;
+		data->bench.total++;
+	}
 }

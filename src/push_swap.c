@@ -6,7 +6,7 @@
 /*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:24:17 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/03 18:59:33 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/05 12:00:49 by slaarous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	main(int ac, char **av)
 	init_data(&data);
 	parse_args(&data, ac, av);
 	if (is_sorted(data.a))
-		return (0);
+		return (free_data(&data), 0);
 	set_index(&data.a, ft_lstsize(data.a));
 	if (data.selected == SIMPLE)
 		simple_sort(&data);
