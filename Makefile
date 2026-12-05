@@ -21,7 +21,8 @@ OPERATIONS = src/operation/push_a.c src/operation/push_b.c src/operation/swap.c 
 
 PARSING = src/parsing/has_duplicate.c src/parsing/is_valid_number.c src/parsing/parse_args.c src/parsing/parse_flags.c src/parsing/validate_flags.c
 
-UTILS = src/utils/ft_calcule_sqrt.c src/utils/ft_lstadd_back.c src/utils/ft_lstadd_front.c src/utils/ft_lstdelfirst.c src/utils/ft_lstdellast.c src/utils/ft_lstlast.c src/utils/ft_lstnew.c src/utils/ft_lstsize.c src/utils/ft_swap_content.c src/utils/ft_utils.c src/utils/ft_strlen.c src/utils/is_sorted.c
+UTILS = src/utils/ft_calcule_sqrt.c src/utils/ft_lstadd_back.c src/utils/ft_lstadd_front.c src/utils/ft_lstdelfirst.c src/utils/ft_lstdellast.c src/utils/ft_lstlast.c src/utils/ft_lstnew.c src/utils/ft_lstsize.c src/utils/ft_swap_content.c src/utils/ft_utils.c src/utils/ft_strlen.c \
+		src/utils/is_sorted.c
 
 BENCHMARK = src/benchmark/print_bench.c
 
@@ -39,7 +40,8 @@ PARSING_BONUS = bonus/parsing/ft_atoi_bonus.c bonus/parsing/has_duplicate_bonus.
 
 PRINTF_BONUS = bonus/printf/mini_printf_bonus.c
 
-UTILS_BONUS = bonus/utils/ft_free_stack_bonus.c bonus/utils/ft_is_sorted_bonus.c bonus/utils/ft_new_node_bonus.c bonus/utils/ft_split_bonus.c bonus/utils/ft_stack_add_bonus.c bonus/utils/ft_stack_del_bonus.c bonus/utils/ft_stack_last_bonus.c bonus/utils/ft_stack_size_bonus.c bonus/utils/ft_swap_bonus.c bonus/utils/initial_data_bonus.c bonus/utils/utils_bonus.c
+UTILS_BONUS = bonus/utils/ft_free_stack_bonus.c bonus/utils/ft_is_sorted_bonus.c bonus/utils/ft_new_node_bonus.c bonus/utils/ft_split_bonus.c bonus/utils/ft_stack_add_bonus.c bonus/utils/ft_stack_del_bonus.c bonus/utils/ft_stack_last_bonus.c bonus/utils/ft_stack_size_bonus.c \
+			  bonus/utils/ft_swap_bonus.c bonus/utils/initial_data_bonus.c bonus/utils/utils_bonus.c
 
 SRC = src/push_swap.c \
 	  $(ALGOS) \
@@ -87,7 +89,6 @@ clean:
 fclean: clean
 	$(RM) $(NAME) $(NAME_BONUS)
 
-re: fclean
-	$(MAKE) all
+re: fclean all
 
 .PHONY: clean
