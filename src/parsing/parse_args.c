@@ -6,7 +6,7 @@
 /*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:35:44 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/05 13:47:30 by yben-abd         ###   ########.fr       */
+/*   Updated: 2026/12/05 15:18:27 by yben-abd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,8 +39,10 @@ static void	ft_check(t_data *data, int ac, char **av)
 	while (++i < ac)
 	{
 		data->count_spl = count_word(av[i], ' ');
+		if (!data->count_spl)
+			exit_error(data);
 		data->spl = ft_split(av[i], ' ');
-		if (!data->spl || !data->count_spl)
+		if (!data->spl)
 			exit_error(data);
 		j = -1;
 		while (++j < data->count_spl)

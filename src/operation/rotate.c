@@ -40,7 +40,7 @@ void	rotate_a(t_data *data)
 		mini_printf(1, "ra\n");
 		data->bench.ra++;
 		data->bench.total++;
-	}	
+	}
 }
 
 void	rotate_b(t_data *data)

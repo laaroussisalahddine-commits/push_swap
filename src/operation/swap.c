@@ -29,6 +29,7 @@ void	swap_a(t_data *data)
 		data->bench.total++;
 	}
 }
+
 void	swap_b(t_data *data)
 {
 	if (do_swap(&data->b))
