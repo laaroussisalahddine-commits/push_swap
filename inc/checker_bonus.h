@@ -6,7 +6,7 @@
 /*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:46:20 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/05 11:49:35 by yben-abd         ###   ########.fr       */
+/*   Updated: 2026/12/05 12:19:15 by yben-abd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,7 +93,6 @@ void	free_data(t_data *data);
 void	free_stack(t_stack **lst);
 
 /* Get next line */
-
 
 char	*read_file(char *stash, int fd);
 char	*extract_line(char *stash);
