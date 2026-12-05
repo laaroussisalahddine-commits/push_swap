@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   checker_bonus.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:46:20 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/03 19:12:56 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/05 11:49:35 by yben-abd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ int		is_valid_number(char *str);
 int		ft_atoi(const char *str, int *error);
 int		has_duplicate(t_stack *stack);
 
-/* Stack utils */
+/* utils */
 t_stack	*new_node(int content);
 void	stack_add_back(t_stack **stack, t_stack *node);
 void	stack_add_front(t_stack **stack, t_stack *node);
@@ -86,28 +86,26 @@ void	read_instructions(t_data *data);
 int		execute_instruction(t_data *data, char *line);
 void	check_result(t_data *data);
 
-/*------ Error ------*/
+/* Error */
 
 void	exit_error(t_data *data);
 void	free_data(t_data *data);
 void	free_stack(t_stack **lst);
 
-/*---------------- Get next line --------------------*/
+/* Get next line */
 
-/*----main function----*/
+
 char	*read_file(char *stash, int fd);
 char	*extract_line(char *stash);
 char	*update_stash(char *stash, char **line);
 char	*get_next_line(int fd);
-
-/*----helper function----*/
 int		get_search(char	*str, int c);
 size_t	get_strlen(char *str);
 char	*get_alloc(void);
 char	*get_join(char *stash, char *buffer);
 char	*copy_new_stash(char *stash, size_t pos, size_t count);
 
-/*-------------------- Printf --------------------------*/
+/* Printf */
 void	mini_printf(int fd, const char *format);
 
 #endif

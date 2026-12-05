@@ -17,7 +17,7 @@
 # include <stdlib.h>
 # include <stdarg.h>
 
-/* ======================== STRATEGIES ======================== */
+/* STRATEGIES */
 
 typedef enum e_strategy
 {
@@ -27,7 +27,7 @@ typedef enum e_strategy
 	ADAPTIVE
 }	t_strategy;
 
-/* ======================== STRUCTURES ======================== */
+/* STRUCTURES */
 
 typedef struct s_node
 {
@@ -74,11 +74,11 @@ typedef struct s_data
 	int			count_spl;
 }	t_data;
 
-/* ====================== INITIALIZATION ====================== */
+/* INITIALIZATION */
 
 void			init_data(t_data *data);
 
-/* ========================== PARSING ========================= */
+/* PARSING */
 
 void			parse_args(t_data *data, int ac, char **av);
 int				is_valid_number(char *str);	
@@ -86,7 +86,7 @@ int				has_duplicate(t_node *lst);
 void			parse_flags(t_data *data, char *arg);
 int				validate_flags(t_data *data);
 
-/* ======================= LINKED LIST ======================== */
+/* LINKED LIST */
 
 t_node			*ft_lstnew(int content, int index);
 t_node			*ft_lstlast(t_node *lst);
@@ -97,37 +97,37 @@ void			ft_lstdelfirst(t_node **lst);
 void			ft_lstdellast(t_node **lst, t_node *last_node);
 void			swap_content(t_node **lst1, t_node **lst2);
 
-/* ====================== CORE OPERATIONS ===================== */
+/* CORE OPERATIONS */
 
 int				do_swap(t_node **lst);
 int				do_rotate(t_node **lst);
 int				do_r_rotate(t_node **lst);
 int				do_push(t_node **src, t_node **dest);
 
-/* ====================== SWAP OPERATIONS ===================== */
+/* SWAP */
 
 void			swap_a(t_data *data);
 void			swap_b(t_data *data);
 void			swap_s(t_data *data);
 
-/* ====================== PUSH OPERATIONS ===================== */
+/* PUSH */
 
 void			push_a(t_data *data);
 void			push_b(t_data *data);
 
-/* ===================== ROTATE OPERATIONS ==================== */
+/* ROTATE */
 
 void			rotate_a(t_data *data);
 void			rotate_b(t_data *data);
 void			rotate_r(t_data *data);
 
-/* ================= REVERSE ROTATE OPERATIONS ================ */
+/* REVERSE ROTATE */
 
 void			r_rotate_a(t_data *data);
 void			r_rotate_b(t_data *data);
 void			r_rotate_r(t_data *data);
 
-/* ====================== SORTING UTILS ======================= */
+/* UTILS */
 
 int				find_pos(t_node *lst, int index);
 void			find_min(t_node *lst, int index);
@@ -136,29 +136,29 @@ int				ft_calculate_sqrt(int nb);
 int				max_bits(int size);
 int				is_sorted(t_node *lst);
 
-/* ===================== DISORDER ============================= */
+/* DISORDER */
 
 void			compute_disorder(t_data *data, t_node *lst);
 
-/* ==================== SORTING ALGORITHMS ==================== */
+/* SORTING ALGOS */
 
 void			simple_sort(t_data *data);
 void			medium_sort(t_data *data);
 void			complex_sort(t_data *data);
 void			adaptive_sort(t_data *data);
 
-/* ========================= BENCHMARK ======================== */
+/* BENCHMARK */
 
 void			print_bench(t_data *data);
 
-/* ===================== MEMORY AND ERRORS ==================== */
+/* ERRORS */
 
 void			free_stack(t_node **lst);
 void			free_data(t_data *data);
 void			exit_error(t_data *data);
 void			free_split(char **arr, int x);
 
-/* ==================== HELPER LIBRARY ======================== */
+/* HELPER */
 
 void			mini_printf(int fd, const char *format, ...);
 int				ft_atoi(const char *str, int *error);
