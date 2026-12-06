@@ -6,22 +6,11 @@
 /*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:40:42 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/04 14:02:51 by yben-abd         ###   ########.fr       */
+/*   Updated: 2026/12/06 16:32:18 by yben-abd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../inc/push_swap.h"
-
-static void	ft_putstr_fd(char *str, int fd)
-{
-	if (!str)
-		str = "(null)";
-	while (*str)
-	{
-		write(fd, str, 1);
-		str++;
-	}
-}
 
 static void	ft_putnbr_fd(int nb, int fd)
 {
@@ -58,9 +47,7 @@ static void	ft_putnbr_float_fd(double nb, int fd)
 
 static void	print_format(char c, va_list *args, int fd)
 {
-	if (c == 's')
-		ft_putstr_fd(va_arg(*args, char *), fd);
-	else if (c == 'd')
+	if (c == 'd')
 		ft_putnbr_fd(va_arg(*args, int), fd);
 	else if (c == '%')
 		write(fd, "%", 1);

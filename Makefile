@@ -32,7 +32,7 @@ ERROR_BONUS = bonus/error/exit_error_bonus.c bonus/error/free_data_bonus.c
 
 GNL_BONUS = bonus/gnl/get_next_line_bonus.c bonus/gnl/get_next_line_utils_bonus.c
 
-INSTRUCTIONS_BONUS = bonus/instructions/check_result_bonus.c bonus/instructions/execute_instruction_bonus.c bonus/instructions/read_instructions.c
+INSTRUCTIONS_BONUS = bonus/instructions/check_result_bonus.c bonus/instructions/execute_instruction_bonus.c bonus/instructions/read_instructions_bonus.c
 
 OPERATIONS_BONUS = bonus/ops/push_a_bonus.c bonus/ops/push_b_bonus.c bonus/ops/r_rotate_bonus.c bonus/ops/r_rotate_r_bonus.c bonus/ops/rotate_bonus.c bonus/ops/rotate_r_bonus.c bonus/ops/swap_s_bonus.c bonus/ops/swap_bonus.c
 
