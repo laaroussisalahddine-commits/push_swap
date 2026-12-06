@@ -135,6 +135,8 @@ void			set_index(t_node **lst, int size);
 int				ft_calculate_sqrt(int nb);
 int				max_bits(int size);
 int				is_sorted(t_node *lst);
+void			sort_five(t_data *data);
+void			sort_tree(t_data *data, int max_index);
 
 /* DISORDER */
 

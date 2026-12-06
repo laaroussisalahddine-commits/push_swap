@@ -22,7 +22,7 @@ OPERATIONS = src/operation/push_a.c src/operation/push_b.c src/operation/swap.c 
 PARSING = src/parsing/has_duplicate.c src/parsing/is_valid_number.c src/parsing/parse_args.c src/parsing/parse_flags.c src/parsing/validate_flags.c
 
 UTILS = src/utils/ft_calcule_sqrt.c src/utils/ft_lstadd_back.c src/utils/ft_lstadd_front.c src/utils/ft_lstdelfirst.c src/utils/ft_lstdellast.c src/utils/ft_lstlast.c src/utils/ft_lstnew.c src/utils/ft_lstsize.c src/utils/ft_swap_content.c src/utils/ft_utils.c src/utils/ft_strlen.c \
-		src/utils/is_sorted.c
+		src/utils/is_sorted.c src/utils/sort_five.c src/utils/sort_tree.c 
 
 BENCHMARK = src/benchmark/print_bench.c
 

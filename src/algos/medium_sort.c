@@ -92,7 +92,14 @@ void	medium_sort(t_data *data)
 	size = ft_lstsize(data->a);
 	if (size < 2)
 		return ;
-	chunk = ft_calculate_sqrt(size);
-	send_to_b(data, chunk);
-	return_to_a(data);
+	if (size == 3)
+		sort_tree(data, size - 1);
+	else if (size == 5)
+		sort_five(data);
+	else
+	{
+		chunk = ft_calculate_sqrt(size);
+		send_to_b(data, chunk);
+		return_to_a(data);
+	}
 }

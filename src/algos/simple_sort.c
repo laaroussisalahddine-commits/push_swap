@@ -12,14 +12,12 @@
 
 #include "../../inc/push_swap.h"
 
-void	simple_sort(t_data *data)
+static void ft_sort_simple(t_data *data, int size)
 {
-	int	pos;
-	int	i;
-	int	size;
 	int	index;
+	int pos;
+	int	i;
 
-	size = ft_lstsize(data->a);
 	index = 0;
 	while (data->a)
 	{
@@ -34,4 +32,19 @@ void	simple_sort(t_data *data)
 	i = 0;
 	while (i++ < size)
 		push_a(data);
+}
+
+void	simple_sort(t_data *data)
+{
+	int	size;
+
+	size = ft_lstsize(data->a);
+	if (size < 2)
+		return ;
+	if (size == 3)
+		sort_tree(data, size - 1);
+	else if (size == 5)
+		sort_five(data);
+	else
+		ft_sort_simple(data, size);
 }

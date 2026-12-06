@@ -3,54 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   complex_sort.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: slaarous <slaarous@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yben-abd <yben-abd@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 19:21:22 by slaarous          #+#    #+#             */
-/*   Updated: 2026/12/02 13:27:01 by slaarous         ###   ########.fr       */
+/*   Updated: 2026/12/06 17:31:24 by yben-abd         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../inc/push_swap.h"
-
-static void	sort_tree(t_data *data, int max_index)
-{
-	int	pos;
-
-	pos = find_pos(data->a, max_index);
-	if (pos == 0)
-		rotate_a(data);
-	else if (pos == 1)
-		r_rotate_a(data);
-	if (data->a->content > data->a->next->content)
-		swap_a(data);
-}
-
-static void	sort_five(t_data *data)
-{
-	int	pos;
-	int	size;
-	int	i;
-
-	i = -1;
-	while (++i < 2)
-	{
-		size = ft_lstsize(data->a);
-		pos = find_pos(data->a, i);
-		if (pos <= size / 2)
-			while (pos-- > 0)
-				rotate_a(data);
-		else
-		{
-			pos = size - pos;
-			while (pos-- > 0)
-				r_rotate_a(data);
-		}
-		push_b(data);
-	}
-	sort_tree(data, 4);
-	push_a(data);
-	push_a(data);
-}
 
 static void	complexe_sort(t_data *data, int size)
 {
