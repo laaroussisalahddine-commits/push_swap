@@ -90,7 +90,6 @@ void	check_result(t_data *data);
 
 void	exit_error(t_data *data);
 void	free_data(t_data *data);
-void	free_stack(t_stack **lst);
 
 /* Get next line */
 

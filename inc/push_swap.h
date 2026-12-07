@@ -102,7 +102,6 @@ void			swap_content(t_node **lst1, t_node **lst2);
 int				do_swap(t_node **lst);
 int				do_rotate(t_node **lst);
 int				do_r_rotate(t_node **lst);
-int				do_push(t_node **src, t_node **dest);
 
 /* SWAP */
 
