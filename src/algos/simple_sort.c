@@ -12,10 +12,10 @@
 
 #include "../../inc/push_swap.h"
 
-static void ft_sort_simple(t_data *data, int size)
+static void	ft_sort_simple(t_data *data, int size)
 {
 	int	index;
-	int pos;
+	int	pos;
 	int	i;
 
 	index = 0;
