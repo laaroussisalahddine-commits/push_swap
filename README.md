@@ -153,6 +153,23 @@ So in the low regime the O(n²) bound is respected, but a method that leaves alr
 
 **Complexity of the adaptive mode.** It is the complexity of the method it selects: O(n²) below 0.2, O(n√n) from 0.2 to 0.5, O(n log n) from 0.5. Computing the disorder is O(n²) *CPU* time but prints nothing, so it adds no operations. Space is O(n) (one node per element, each storing its content and rank) and no auxiliary structure beyond the two stacks.
 
+### Small inputs: sizes 3 and 5 (all strategies)
+ 
+**What we do.** At the entry of each strategy (`simple`, `medium`, `complex`), if the stack has exactly 3 elements we call `sort_three`, and if it has exactly 5 elements we call `sort_five`. These are short, fixed sequences of operations (for 5 elements: push the two smallest ranks to `b`, sort the remaining three, push back). In every other case the strategy runs normally. Adaptive mode needs no special code: it selects a strategy, and the strategy applies this rule.
+ 
+**Why we do it.** The general algorithms are designed for large n. On 3 or 5 elements their fixed overhead is larger than a direct solution: radix sort always performs one full pass per bit, and the chunk window and the minimum search do work that a hand-written sequence avoids. For 3 and 5 elements there are only 3! = 6 and 5! = 120 possible orders, so a direct solution is simple and gives a very small number of operations.
+ 
+**Does it break the complexity claimed for each strategy?** No, for three reasons.
+ 
+1. *Big-O describes growth when n grows.* The two special branches run only when n is exactly 3 or exactly 5. For every other n (in particular for all large n, where the complexity matters) the branch is not taken and the strategy runs unchanged, so its bound is exactly the one proved above: O(n²), O(n√n) or O(n log n).
+2. *The special branches cost O(1) operations.* With 3 or 5 elements there is a finite number of possible inputs, and `sort_three` and `sort_five` use a bounded number of operations on each, so the maximum is a constant that does not depend on n. A constant is below every target of the subject (n², n√n and n log n are all at least 1 for n >= 1), so the targets are respected for these sizes too.
+3. *Finitely many exceptions never change a complexity class.* An upper bound `T(n) <= c * f(n)` only has to hold for n larger than some `n0`; here the special cases are n = 3 and n = 5, and anything that happens at those finite values can be absorbed in the constant `c` or in `n0`.
+ 
+**Space.** O(1) extra: `sort_five` uses stack `b` for at most two elements and no other structure, in line with the rest of the program (the two stacks are the only data).
+ 
+**Effect on the adaptive design.** The thresholds (0.2 and 0.5) and the choice of method per regime are unchanged; they matter for sizes other than 3 and 5. For sizes 3 and 5 all regimes give the same result, because each method delegates to the same routine. This also matches the evaluation expectations for small inputs (a handful of operations for 3 numbers, a few more for 5).
+ 
+
 ### Benchmark results
 
 Measured with our `checker` (`OK` on every run) on random inputs, default (adaptive) mode:
@@ -166,10 +183,11 @@ Forced strategies on 100 numbers: simple about 2655 on average, medium about 732
 
 ## Contributions
 
-Both learners worked on the whole project, designed the algorithms together, tested each other's code, and can explain every part of it. The main responsibilities were:
-
-* **slaarous**: argument parsing and validation (`parse_args`, flags, overflow-safe `ft_atoi`, duplicates), the stack operations and linked-list utilities, rank normalization, the disorder metric, the `--bench` mode, the medium (chunk) and complex (radix) strategies, error handling and memory cleanup, the `mini_printf` and `ft_split` helpers, and the checker's main loop, instruction execution and argument parsing.
-* **yben-abd**: the simple (selection) strategy and the square-root helper, the final integration and refinement of the adaptive strategy, the bench output and the main flow, parsing refinements, memory-leak fixes, and the checker's operations, `get_next_line`, result check and stack utilities.
+* **yben-abd**: the medium (chunk) strategy, the disorder metric, and the adaptive strategy.
+* **slaarous**: argument parsing and validation, the benchmark mode (`--bench`), the complex (radix) strategy, and the helper functions.
+* **Together**: the stack operations (`sa`, `sb`, `ss`, `pa`, `pb`, `ra`, `rb`, `rr`, `rra`, `rrb`, `rrr`), the simple (selection) strategy, the bonus `checker` program and the shared utilities (`src/utils`: linked-list functions and other common helpers).
+ 
+Both learners reviewed and tested each other's code and can explain every part of the project.
 
 ## Resources
 
