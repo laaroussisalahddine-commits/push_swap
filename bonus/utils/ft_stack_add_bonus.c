@@ -12,20 +12,6 @@
 
 #include "../../inc/checker_bonus.h"
 
-static t_stack	*stacklst(t_stack *stack)
-{
-	t_stack	*current;
-
-	if (!stack)
-		return (NULL);
-	while (stack != NULL)
-	{
-		current = stack;
-		stack = stack->next;
-	}
-	return (current);
-}
-
 void	stack_add_back(t_stack **stack, t_stack *node)
 {
 	t_stack	*current;
@@ -37,7 +23,7 @@ void	stack_add_back(t_stack **stack, t_stack *node)
 		*stack = node;
 		return ;
 	}
-	current = stacklst(*stack);
+	current = stacklast(*stack);
 	current->next = node;
 }
 
